@@ -1,13 +1,10 @@
 /* KulüpGO — içerik verisi. Fiyat ve limitler proje şemasından (v2) alınmıştır. */
 window.DATA={
 PLANS:[
- {id:'baslangic',name:'Başlangıç',m:499,y:4990,team:'2',player:'60',staff:'3',tag:'Küçük kulüpler ve yeni açılan okullar için',
-  feats:['Takım ve oyuncu kartları','İdman programı ve yoklama','Fikstür ve maç kadrosu','Gelir ve gider takibi','Yönetici, antrenör, sporcu ve veli ekranları']},
- {id:'profesyonel',name:'Profesyonel',m:999,y:9990,team:'6',player:'250',staff:'10',pop:true,tag:'Birden çok yaş grubu çalıştıran kulüpler için',
-  feats:['Başlangıç planındaki her şey','Sporcu ve veli ekranları','Gelişim testleri ve dönemlik karne','İdman planı ve hazır şablonlar','Maç notları, rakip analizi, maç raporu','Malzeme, stok ve zimmet']},
- {id:'kulup',name:'Kulüp',m:1499,y:14990,team:'Sınırsız',player:'Sınırsız',staff:'Sınırsız',tag:'Çok tesisli ve büyük kulüpler için',
-  feats:['Profesyonel planındaki her şey','Sınırsız takım, oyuncu ve personel','Çoklu tesis','Dışa aktarma','Toplu içe aktarma']}
+ {id:'kulupgo',name:'KulüpGO',m:1500,y:15000,team:'Sınırsız',player:'Sınırsız',staff:'Sınırsız',pop:true,tag:'Futbol kulüpleri ve okulları için tek paket',
+  feats:['Takım, oyuncu ve personel sayısında sınır yok','Dört rol: yönetici, antrenör, sporcu, veli','Takvim, idman, yoklama ve maç kadrosu','Mali işler: kasa, aidat, maaş, gelir ve gider','Gelişim testleri ve dönemlik karne','Malzeme, stok ve zimmet','Çoklu tesis, dışa aktarma, toplu içe aktarma']}
 ],
+SITE:{m:500,y:5000},
 MODULES:[
  {id:'oyuncu',icon:'users',art:'bib',title:'Takımlar ve oyuncular',lead:'Her oyuncunun kartı tek yerde.',
   body:'Takımları aç, oyuncuları tek tek ya da toplu ekle, antrenörleri takımlara ata. Her oyuncuya kulübe özel 4 haneli bir numara verilir (örneğin 0012). Takım takım oyuncu kartlarında sakatlık, ceza ve lisans uyarıları görünür.',
@@ -65,15 +62,15 @@ FAQ:[
  {g:'Genel',q:'Telefonda çalışır mı?',a:'Evet. Tek uygulama hem web hem mobilde çalışır. Geniş tablolar telefonda kart görünümüne döner, telefonun geri tuşu önce açık pencereyi, sonra formu, sonra ekranı kapatır.'},
  {g:'Genel',q:'Yanlışlıkla bir şeyi silersem?',a:'Silme gibi kritik işlemler önce onay ister. İşlemden sonra 7 saniye boyunca “Geri al” seçeneği çıkar.'},
  {g:'Fiyat',q:'Deneme süresi var mı?',a:'Evet. Yeni kulüpler 30 gün ücretsiz deneme ile başlar.'},
- {g:'Fiyat',q:'Yıllık ödemede indirim var mı?',a:'Yıllık ödemede 2 ay bedava. Örneğin Profesyonel plan aylık 999 TL, yıllık 9.990 TL.'},
- {g:'Fiyat',q:'Plan limitini aşarsam ne olur?',a:'Limitler veritabanında uygulanır. Örneğin Başlangıç planında 61. aktif oyuncuyu eklemeye çalışırsan “Planınız en fazla 60 aktif oyuncuya izin veriyor” uyarısı çıkar. Üst plana geçerek devam edebilirsin.'},
+ {g:'Fiyat',q:'Yıllık ödemede indirim var mı?',a:'Yıllık ödemede 2 ay bedava: aylık 1.500 TL yerine yıllık 15.000 TL.'},
+ {g:'Fiyat',q:'Takım ve oyuncu sınırı var mı?',a:'Hayır. Tek pakette takım, oyuncu ve personel sayısı sınırsızdır. Tüm özellikler pakete dahildir.'},
  {g:'Fiyat',q:'Bir hesapla kaç kulüp açabilirim?',a:'Bir hesap en fazla 3 kulüp açabilir.'},
  {g:'Fiyat',q:'Aboneliğimi iptal edersem verilerim ne olur?',a:'Kulüp salt okunur hale gelir. Verin silinmez, ama yeni kayıt girilemez.'},
  {g:'Güvenlik',q:'Veli başka çocukların bilgisini görebilir mi?',a:'Hayır. Veli yalnızca kendi çocuğunun oyuncu kartını, takvimini, ölçümlerini ve paylaşılan karnelerini görür. Bu kural uygulamada değil, veritabanında uygulanır.'},
  {g:'Güvenlik',q:'Sporcu ve veli antrenör puanlarını görür mü?',a:'Hayır. İdman ve maç sonrası puanlar ile karne iç notu sporcuya ve veliye hiçbir yerde gösterilmez. İdman puanını yalnızca antrenör ve yönetici görür.'},
  {g:'Güvenlik',q:'Karneyi veli ne zaman görür?',a:'Antrenör “veliyle paylaş” dediğinde. O zamana kadar karne velinin ekranında görünmez.'},
  {g:'Güvenlik',q:'Kulüp web sitesinde oyuncu adı görünüyor mu?',a:'Yalnızca velisi izin verdiyse görünür.'},
- {g:'Web sitesi',q:'Kulüp web sitesi ücretli mi?',a:'Evet, ek hizmettir: aylık 999 TL, yıllık 9.990 TL. Site, kulübün adresinde (örneğin altinsehirsk.kulupgo.com) yayınlanır. İleride kulübün kendi alan adı da bağlanabilecek.'},
+ {g:'Web sitesi',q:'Kulüp web sitesi ücretli mi?',a:'Evet, ek hizmettir: aylık 500 TL, yıllık 5.000 TL. Paketin üstüne eklenir. Site, kulübün adresinde (örneğin altinsehirsk.kulupgo.com) yayınlanır. İleride kulübün kendi alan adı da bağlanabilecek.'},
  {g:'Web sitesi',q:'Sitede neler gösterilir?',a:'Kulüp adı, rengi ve logosu, fikstür ve sonuçlar, kadro. Panele girdiğin fikstür ve skorlar siteye otomatik yansır.'}
 ],
 POSTS:[
@@ -152,15 +149,15 @@ LEGAL:{
    ['Haklarınız','Kanunun 11. maddesi kapsamındaki haklarınızı [E-POSTA ADRESİ] üzerinden kullanabilirsiniz.']]},
  'mesafeli-satis':{t:'Mesafeli Satış Sözleşmesi',intro:'Bu metin taslaktır. Ödeme altyapısının onayı için gerekli olan sözleşme metni hukukçu tarafından hazırlanmalıdır.',
   s:[['Taraflar','Satıcı: [ŞİRKET UNVANI / ADRES / VERGİ NO]. Alıcı: abonelik kaydını oluşturan kulüp yetkilisi.'],
-   ['Hizmet','KulüpGO kulüp yönetim yazılımı aboneliği. Başlangıç, Profesyonel ve Kulüp planları ile kulüp web sitesi ek hizmeti.'],
-   ['Bedel ve ödeme','Plan bedelleri Fiyatlar sayfasında gösterilir. Abonelik aylık veya yıllık olarak ödenir. Yıllık ödemede 2 ay bedava uygulanır.'],
+   ['Hizmet','KulüpGO kulüp yönetim yazılımı aboneliği. Tek paket ve kulüp web sitesi ek hizmeti.'],
+   ['Bedel ve ödeme','Paket ve ek hizmet bedelleri Fiyatlar sayfasında gösterilir. Abonelik aylık veya yıllık olarak ödenir. Yıllık ödemede 2 ay bedava uygulanır.'],
    ['Deneme','Yeni kulüpler 30 günlük deneme ile başlar.'],
    ['Cayma ve iptal','[CAYMA HAKKI VE İPTAL KOŞULLARI HUKUKÇU TARAFINDAN YAZILACAK]'],
    ['Uyuşmazlık','[YETKİLİ MAHKEME / TÜKETİCİ HAKEM HEYETİ BİLGİSİ]']]},
  iade:{t:'İptal ve İade Koşulları',intro:'Bu metin taslaktır. Koşullar yayından önce netleştirilmelidir.',
   s:[['İptal','Aboneliğini istediğin zaman iptal edebilirsin. İptal edilen abonelikte kulüp salt okunur hale gelir. Veri silinmez, yeni kayıt girilemez.'],
    ['İade','[İADE KOŞULLARI BURAYA YAZILACAK]'],
-   ['Plan değişikliği','Plan ve abonelik durumu ödeme sonrasında sunucu tarafında güncellenir. Üst plana geçiş [GEÇİŞ KOŞULLARI BURAYA YAZILACAK].'],
+   ['Abonelik durumu','Abonelik durumu ödeme sonrasında sunucu tarafında güncellenir. Web sitesi ek hizmetinin eklenmesi ve kaldırılması [KOŞULLAR BURAYA YAZILACAK].'],
    ['İletişim','[E-POSTA ADRESİ]']]}
 }
 };
