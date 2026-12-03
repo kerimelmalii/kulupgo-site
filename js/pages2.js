@@ -66,7 +66,7 @@ function articleHTML(p){
     if(b.ul)h+='<ul>'+b.ul.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
   });
   h+='</article></div></section>';
-  h+='<section class="sec paper tight"><div class="wrap"><div class="row c2"><div class="card" style="box-shadow:var(--sh)"><h3>Bunu tek panelde yönet.</h3><p>1 ay ücretsiz dene, kulübünü kur.</p><a class="btn primary" style="align-self:flex-start" href="#kayit">Denemeye başla</a></div><a class="card hoverable" href="#blog-'+nx.slug+'" style="text-decoration:none"><span class="tag y" style="align-self:flex-start">Sıradaki yazı</span><h3>'+nx.title+'</h3><span class="link" style="align-self:flex-start">Oku</span></a></div></div></section>';
+  h+='<section class="sec paper tight"><div class="wrap"><div class="row c2"><div class="card" style="box-shadow:var(--sh)"><h3>Bunu tek panelde yönet.</h3><p>30 gün ücretsiz dene, kulübünü kur.</p><a class="btn primary" style="align-self:flex-start" href="#kayit">Denemeye başla</a></div><a class="card hoverable" href="#blog-'+nx.slug+'" style="text-decoration:none"><span class="tag y" style="align-self:flex-start">Sıradaki yazı</span><h3>'+nx.title+'</h3><span class="link" style="align-self:flex-start">Oku</span></a></div></div></section>';
   return h;
 }
 D.POSTS.forEach(function(p){P['blog-'+p.slug]={title:p.title+' | KulüpGO Blog',html:function(){return articleHTML(p);}};});
@@ -117,7 +117,7 @@ init:function(r){bindForm(r,'#contact-form','Teşekkürler, mesajın alındı. (
 P['demo']={title:'Demo talep et | KulüpGO',
 html:function(){
   var h=pageHero({crumb:'Demo',eyebrow:'Demo talebi',title:'Kulübüne özel kısa bir gösterim.',lead:'Kulübünün büyüklüğünü ve ihtiyacını anlat. KulüpGO’yu senin kulübünün verisi üzerinde göstereceğimiz kısa bir görüşme ayarlayalım.',art:'flag'});
-  h+='<section class="sec"><div class="wrap split" style="align-items:start"><div>'+secHead('Görüşmede','Ne konuşacağız?')+'<div class="timeline">'+[['Kulübünü dinleriz','Kaç takım, kaç oyuncu, bugün neyi nasıl yapıyorsunuz?'],['Sana uygun planı seçeriz','Başlangıç, Profesyonel veya Kulüp. Limitleri birlikte kontrol ederiz.'],['Rolleri gösteririz','Yönetici, antrenör ve veli ekranlarını canlı geziriz.'],['1 aylık denemeyi başlatırız','İstersen kulübünü o görüşmede birlikte kurarız.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div>'+
+  h+='<section class="sec"><div class="wrap split" style="align-items:start"><div>'+secHead('Görüşmede','Ne konuşacağız?')+'<div class="timeline">'+[['Kulübünü dinleriz','Kaç takım, kaç oyuncu, bugün neyi nasıl yapıyorsunuz?'],['Sana uygun planı seçeriz','Başlangıç, Profesyonel veya Kulüp. Limitleri birlikte kontrol ederiz.'],['Rolleri gösteririz','Yönetici, antrenör ve veli ekranlarını canlı geziriz.'],['30 günlük denemeyi başlatırız','İstersen kulübünü o görüşmede birlikte kurarız.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div>'+
    '<form class="form card" id="demo-form" style="box-shadow:var(--sh);padding:32px"><div class="f2">'+field('d-ad','Ad soyad','text','Adın','required')+field('d-mail','E-posta','email','ornek@kulup.com','required')+'</div><div class="f2">'+field('d-tel','Telefon','tel','05xx xxx xx xx')+field('d-kulup','Kulüp adı','text','Kulübünün adı','required')+'</div>'+
    '<div class="f2"><div class="field"><label for="d-rol">Kulüpteki rolün</label><select id="d-rol"><option>Kulüp sahibi</option><option>Yönetici</option><option>Antrenör</option><option>Diğer</option></select></div><div class="field"><label for="d-oyuncu">Yaklaşık oyuncu sayısı</label><select id="d-oyuncu"><option>60 ve altı</option><option>61–250</option><option>250 üstü</option></select></div></div>'+
    '<div class="field"><label for="d-not">Eklemek istediğin bir şey var mı?</label><textarea id="d-not" maxlength="2000"></textarea></div><button class="btn primary lg" type="submit">Demo talep et '+arrow()+'</button><div class="form-msg"></div></form></div></section>';
@@ -126,16 +126,16 @@ html:function(){
 init:function(r){bindForm(r,'#demo-form','Talebin alındı. (Taslak: form henüz sunucuya bağlı değil.)');}};
 
 /* ---------------- KAYIT ---------------- */
-P['kayit']={title:'1 ay ücretsiz dene | KulüpGO',
+P['kayit']={title:'30 gün ücretsiz dene | KulüpGO',
 html:function(){
-  return '<section class="auth"><div class="auth-art">'+SK.logo()+'<div><span class="eyebrow">1 aylık deneme</span><h2 style="font-size:clamp(2rem,4vw,3.2rem)">Kulübünü bu akşam kur.</h2><ul class="ticks" style="margin-top:28px"><li>Takımlarını ve oyuncularını ekle</li><li>Antrenörlerini davet et</li><li>İlk idmanın yoklamasını panelden al</li><li>Bir hesapla en fazla 3 kulüp açabilirsin</li></ul></div><p class="muted" style="font-size:.9rem">Davetle mi geldin? E-postandaki davet linkini kullan. Davet linkleri yalnızca davet edilen e-posta adresiyle kabul edilir.</p></div>'+
+  return '<section class="auth"><div class="auth-art">'+SK.logo()+'<div><span class="eyebrow">30 günlük deneme</span><h2 style="font-size:clamp(2rem,4vw,3.2rem)">Kulübünü bu akşam kur.</h2><ul class="ticks" style="margin-top:28px"><li>Takımlarını ve oyuncularını ekle</li><li>Antrenörlerini davet et</li><li>İlk idmanın yoklamasını panelden al</li><li>Bir hesapla en fazla 3 kulüp açabilirsin</li></ul></div><p class="muted" style="font-size:.9rem">Davetle mi geldin? E-postandaki davet linkini kullan. Davet linkleri yalnızca davet edilen e-posta adresiyle kabul edilir.</p></div>'+
   '<div class="auth-form"><h1 style="font-size:2.2rem;margin-bottom:8px">Hesap oluştur</h1><p class="muted" style="margin-bottom:28px">Zaten hesabın var mı? <a class="link" href="#giris">Giriş yap</a></p>'+
   '<form class="form" id="signup"><div class="f2">'+field('k-ad','Ad soyad','text','Adın','required autocomplete="name"')+field('k-mail','E-posta','email','ornek@kulup.com','required autocomplete="email"')+'</div>'+
   field('k-sifre','Şifre','password','En az 8 karakter','required minlength="8" autocomplete="new-password"')+field('k-kulup','Kulüp adı','text','Örn. Örnek Spor Kulübü','required')+
   '<div class="field"><label for="k-slug">Kulüp adresin</label><div class="affix"><input id="k-slug" placeholder="kulubun-adi" aria-describedby="slug-h"><span>.kulupgo.com</span></div><small id="slug-h">Kulüp web sitesi ek hizmetini alırsan sitenin adresi bu olur.</small></div>'+
   '<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Plan seç (deneme sonunda değiştirebilirsin)</legend><div class="radios">'+D.PLANS.map(function(p,i){return '<label><input type="radio" name="plan" value="'+p.id+'"'+(i===1?' checked':'')+'>'+p.name+'<span class="p">'+fmt(p.m)+' TL/ay</span></label>';}).join('')+'</div></fieldset>'+
   '<label style="display:flex;gap:10px;font-size:.88rem;align-items:flex-start"><input type="checkbox" required style="margin-top:4px;width:18px;height:18px;accent-color:var(--ink)"><span><a class="link" href="#mesafeli-satis">Satış sözleşmesini</a>, <a class="link" href="#gizlilik">gizlilik politikasını</a> ve <a class="link" href="#kvkk">KVKK aydınlatma metnini</a> okudum.</span></label>'+
-  '<button class="btn primary lg block" type="submit">1 aylık denemeyi başlat '+arrow()+'</button><div class="form-msg"></div></form></div></section>';
+  '<button class="btn primary lg block" type="submit">30 günlük denemeyi başlat '+arrow()+'</button><div class="form-msg"></div></form></div></section>';
 },
 init:function(r){
   var name=r.querySelector('#k-kulup'),slug=r.querySelector('#k-slug');
@@ -152,7 +152,7 @@ init:function(r){
 P['giris']={title:'Giriş | KulüpGO',
 html:function(){
   return '<section class="auth"><div class="auth-art">'+SK.logo()+'<div><span class="eyebrow">Tekrar hoş geldin</span><h2 style="font-size:clamp(2rem,4vw,3.2rem)">Takımın seni bekliyor.</h2><p class="lead" style="margin-top:18px">Yönetici, antrenör, sporcu ve veli aynı girişi kullanır. Seni rolüne uygun ekrana yönlendiririz.</p></div><div style="max-width:140px">'+SK.art('whistle')+'</div></div>'+
-  '<div class="auth-form"><h1 style="font-size:2.2rem;margin-bottom:8px">Giriş yap</h1><p class="muted" style="margin-bottom:28px">Hesabın yok mu? <a class="link" href="#kayit">1 ay ücretsiz dene</a></p>'+
+  '<div class="auth-form"><h1 style="font-size:2.2rem;margin-bottom:8px">Giriş yap</h1><p class="muted" style="margin-bottom:28px">Hesabın yok mu? <a class="link" href="#kayit">30 gün ücretsiz dene</a></p>'+
   '<form class="form" id="login"><div id="step1" class="form">'+field('g-mail','E-posta','email','ornek@kulup.com','required autocomplete="username"')+field('g-sifre','Şifre','password','','required autocomplete="current-password"')+'<a class="link" href="#giris" style="justify-self:start;font-size:.92rem">Şifremi unuttum</a><button class="btn primary lg block" type="submit">Giriş yap '+arrow()+'</button></div>'+
   '<div class="form-msg"></div></form></div></section>';
 },
