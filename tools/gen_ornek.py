@@ -81,7 +81,7 @@ NAV=[('index','Ana sayfa'),('hakkimizda','Hakkımızda'),('takimlar','Takımlar'
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
 def e(s): return html.escape(s)
 def page(key,title,desc,body):
-    nav=''.join(f'<a href="{k}.html"{" aria-current=\"page\"" if k==key else ""}>{t}</a>' for k,t in NAV)
+    nav=''.join(f'<a href="{"./" if k=="index" else k+".html"}"{" aria-current=\"page\"" if k==key else ""}>{t}</a>' for k,t in NAV)
     return f'''<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="referrer" content="strict-origin-when-cross-origin">
@@ -90,17 +90,17 @@ def page(key,title,desc,body):
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"></head>
 <body>
 <div class="demo-bar"><span><b>Örnek site</b> · Altınşehir SK kurgusal bir örnektir, içerik ve sonuçlar gerçek değildir.</span><a href="../index.html#web-sitesi">KulüpGO web sitesi hizmeti →</a></div>
-<header class="hdr"><div class="wrap hdr-in"><a class="brand" href="index.html">{badge(38)}<span>Altınşehir <b>SK</b></span></a>
+<header class="hdr"><div class="wrap hdr-in"><a class="brand" href="./">{badge(38)}<span>Altınşehir <b>SK</b></span></a>
 <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav class="nav" aria-label="Ana menü">{nav}<a class="btn sm primary nav-cta" href="iletisim.html#kayit">Kayıt ol</a></nav></div></header>
 <main id="main">{body}</main>
-<footer class="ftr"><div class="wrap"><div class="ftr-top"><div><a class="brand" href="index.html">{badge(38)}<span>Altınşehir <b>SK</b></span></a><p>2009’dan beri mahallenin sahasında. Çocuklar için futbol, ailelere güven.</p></div>
-<div><h4>Sayfalar</h4>{''.join(f'<a href="{k}.html">{t}</a>' for k,t in NAV)}</div>
+<footer class="ftr"><div class="wrap"><div class="ftr-top"><div><a class="brand" href="./">{badge(38)}<span>Altınşehir <b>SK</b></span></a><p>2009’dan beri mahallenin sahasında. Çocuklar için futbol, ailelere güven.</p></div>
+<div><h4>Sayfalar</h4>{''.join(f'<a href="{"./" if k=="index" else k+".html"}">{t}</a>' for k,t in NAV)}</div>
 <div><h4>İletişim</h4><p>[Sokak adı No: 12]<br>[Altınşehir / İl]<br>[0 (5xx) xxx xx xx]<br>[info@altinsehirsk.example]</p></div></div>
 <div class="ftr-bot"><span>© 2026 {CLUB}. Örnek içerik.</span><a href="../index.html#web-sitesi">Bu site KulüpGO ile hazırlanmıştır</a></div></div></footer>
 <script src="site.js" defer></script></body></html>'''
 def head(crumb,eyebrow,title,lead,art_k):
-    return f'<section class="page-hero"><div class="wrap"><div><div class="crumbs"><a href="index.html">Ana sayfa</a> / {crumb}</div><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><p class="lead">{lead}</p></div><div class="art">{art(art_k)}</div></div></section>'
+    return f'<section class="page-hero"><div class="wrap"><div><div class="crumbs"><a href="./">Ana sayfa</a> / {crumb}</div><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><p class="lead">{lead}</p></div><div class="art">{art(art_k)}</div></div></section>'
 def sec(eyebrow,title,lead='',cls=''):
     return f'<div class="sec-head"><span class="eyebrow">{eyebrow}</span><h2>{title}</h2>{f"<p class=lead>{lead}</p>" if lead else ""}</div>'
 def score(m):

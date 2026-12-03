@@ -73,7 +73,7 @@ html:function(){
 
   h+='<section class="sec paper"><div class="wrap split rev"><div>'+secHead('Ek hizmet','Kulübünün herkese açık vitrini.','Panele girdiğin fikstür ve sonuçlar kulübünün sitesine kendiliğinden yansır. Kulüp adı, rengi ve logosu sende, yeni sayfa açmana gerek yok.')+
    '<ul class="ticks"><li>Fikstür, sonuçlar ve kadro otomatik güncellenir</li><li>Oyuncu adı yalnızca veli izin verdiyse görünür</li><li>Adres: <b>kulubun-adi.kulupgo.com</b></li></ul>'+
-   '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px"><span class="tag y">Pakete +500 TL / ay</span><a class="btn" href="#web-sitesi">Web sitesini incele</a><a class="btn primary" href="ornek/index.html" target="_blank" rel="noopener">Örnek siteyi gör</a></div></div><div>'+MK.clubSite()+'</div></div></section>';
+   '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px"><span class="tag y">Pakete +500 TL / ay</span><a class="btn" href="#web-sitesi">Web sitesini incele</a><a class="btn primary" href="ornek/" target="_blank" rel="noopener">Örnek siteyi gör</a></div></div><div>'+MK.clubSite()+'</div></div></section>';
 
   h+='<section class="sec dark"><div class="wrap">'+secHead('Güvenlik','Çocuklarının verisi, üst düzey güvenlikle korunur.','Kulüp izolasyonu, satır düzeyinde güvenlik, rol ve takım bazlı erişim. Kurallar ekranda değil, veritabanı seviyesinde uygulanır.')+
    '<div class="row c3" style="margin-bottom:44px"><div class="stat"><b>4</b><span>rol: yönetici, antrenör, sporcu ve veli</span></div><div class="stat"><b>7 sn</b><span>boyunca silme gibi işlemleri geri alma seçeneği</span></div><div class="stat"><b>4 hane</b><span>kulübe özel oyuncu numarası, örneğin 0012</span></div></div>'+
@@ -179,7 +179,7 @@ html:function(){
 P['web-sitesi']={title:'Kulüp web sitesi | KulüpGO',
 html:function(){
   var h=pageHero({crumb:'Kulüp web sitesi',eyebrow:'Ek hizmet',title:'Kulübünün herkese açık vitrini.',lead:'Panele girdiğin fikstür ve sonuçlar kulübünün sitesine kendiliğinden yansır. Yeni sayfa açmak, güncellemek, kopyalamak gerekmez.',art:'goal',
-   cta:'<div class="hero-cta" style="margin-top:28px"><a class="btn primary" href="#kayit">30 gün ücretsiz dene</a><a class="btn" href="ornek/index.html" target="_blank" rel="noopener">Örnek siteyi gör</a><span class="tag y" style="align-self:center">Pakete +500 TL / ay</span></div>'});
+   cta:'<div class="hero-cta" style="margin-top:28px"><a class="btn primary" href="#kayit">30 gün ücretsiz dene</a><a class="btn" href="ornek/" target="_blank" rel="noopener">Örnek siteyi gör</a><span class="tag y" style="align-self:center">Pakete +500 TL / ay</span></div>'});
   h+='<section class="sec"><div class="wrap split"><div>'+secHead('Sitede ne var','Kulübün adı, rengi, logosu ve maçları.')+
    '<ul class="ticks"><li>Kulüp adı, rengi ve logosu</li><li>Fikstür ve sonuçlar</li><li>Kadro</li><li>Oyuncu adı yalnızca veli izin verdiyse görünür</li><li>Adres: <b>kulubun-adi.kulupgo.com</b></li><li class="no">İleride kulübün kendi alan adı da bağlanabilecek</li></ul></div><div>'+MK.clubSite()+'</div></div></section>';
   h+='<section class="sec paper"><div class="wrap">'+secHead('Kurulum','Üç adımda yayında.')+
