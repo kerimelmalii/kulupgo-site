@@ -7,14 +7,14 @@ function side(who,sub,items,on){
   items.forEach(function(it,i){s+='<a href="#" tabindex="-1" class="'+(i===on?'on':'')+'">'+I(it[0],2)+it[1]+'</a>';});
   return s+'</aside>';
 }
-var ADMIN_NAV=[['chart','Özet'],['users','Oyuncular'],['check','İdmanlar'],['ball','Maçlar'],['coin','Gelir-gider'],['box','Malzeme'],['list','Denetim kaydı']];
-var COACH_NAV=[['chart','Takımım'],['check','Yoklama'],['clip','İdman planı'],['ball','Maç kadrosu'],['file','Karneler']];
+var ADMIN_NAV=[['chart','Ana sayfa'],['check','Takvim'],['users','Takımlar'],['users','Oyuncular'],['ball','Maç ve İdman'],['coin','Mali İşler'],['chart','Gelişim'],['box','Malzeme']];
+var COACH_NAV=[['chart','Ana sayfa'],['check','Takvim'],['clip','İdman'],['ball','Maçlar'],['users','Oyuncularım'],['chart','Gelişim'],['list','Fikstür ve puan']];
 
 function admin(){
-  return browser('app.kulupgo.com/ozet',
+  return browser('app.kulupgo.com/ana-sayfa',
   '<div class="app">'+side('Örnek SK','Yönetici',ADMIN_NAV,0)+
-  '<div class="app-main"><h4>Kasım özeti <span class="tag" style="vertical-align:middle;margin-left:8px">Örnek veri</span></h4>'+
-  '<div class="kpis"><div class="kpi"><small>Aktif oyuncu</small><b>142</b></div><div class="kpi"><small>Bu hafta idman</small><b>18</b></div><div class="kpi"><small>Aylık net</small><b>+38.400 ₺</b></div><div class="kpi warn"><small>Ödemesi bekleyen</small><b>11</b></div></div>'+
+  '<div class="app-main"><h4>Bekleyen işler <span class="tag" style="vertical-align:middle;margin-left:8px">Örnek veri</span></h4>'+
+  '<div class="kpis"><div class="kpi"><small>Aktif oyuncu</small><b>142</b></div><div class="kpi"><small>Sakat</small><b>4</b></div><div class="kpi"><small>Kasa bakiyesi</small><b>128.400 ₺</b></div><div class="kpi warn"><small>Kritik stok</small><b>2</b></div></div>'+
   '<table class="mt"><thead><tr><th>Oyuncu</th><th>Takım</th><th>Kasım aidatı</th><th>Lisans bitişi</th></tr></thead><tbody>'+
   '<tr><td>0042 · Ali Y.</td><td>U14</td><td><span class="pill ok">ÖDENDİ</span></td><td>06.2027</td></tr>'+
   '<tr><td>0057 · Burak T.</td><td>U12</td><td><span class="pill late">BEKLİYOR</span></td><td>03.2027</td></tr>'+
@@ -23,8 +23,8 @@ function admin(){
   '</tbody></table></div></div>');
 }
 function coach(){
-  return browser('app.kulupgo.com/yoklama',
-  '<div class="app">'+side('U14 Takımı','Antrenör',COACH_NAV,1)+
+  return browser('app.kulupgo.com/idman',
+  '<div class="app">'+side('U14 Takımı','Antrenör',COACH_NAV,2)+
   '<div class="app-main"><h4>Salı idmanı <span class="tag" style="vertical-align:middle;margin-left:8px">Örnek veri</span></h4>'+
   '<table class="mt"><thead><tr><th>Oyuncu</th><th>Yoklama</th><th>Puan</th><th>Not</th></tr></thead><tbody>'+
   '<tr><td>Ali Y.</td><td><span class="pill ok">GELDİ</span></td><td>8</td><td>Pas hızı iyi</td></tr>'+
@@ -36,14 +36,15 @@ function coach(){
   '<div class="pbox" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div><small>Bugünün planı</small><b>Isınma 15 dk · Pas çalışması 25 dk · Küçük alan 30 dk</b></div></div>'+
   '</div></div>');
 }
-function parent(){
-  return '<div class="phone"><div class="phone-top"><small>Merhaba, Ayşe Hanım</small><b>Ali Y. · U14</b></div><div class="phone-body">'+
+function parent(role){
+  var ath=role==='sporcu';
+  return '<div class="phone"><div class="phone-top"><small>'+(ath?'Merhaba, Ali':'Merhaba, Ayşe Hanım')+'</small><b>Ali Y. · U14 · 0042</b></div><div class="phone-body">'+
   '<div class="pbox"><small>Sıradaki maç</small><b>Cumartesi 11:00 · Deplasman</b></div>'+
-  '<div class="pbox"><small>İdman devamı</small><b>9 / 10 idman</b><div class="bar" style="margin-top:6px"><i style="width:90%"></i></div></div>'+
-  '<div class="pbox"><small>Kasım aidatı</small><b><span class="pill ok">ÖDENDİ</span></b></div>'+
-  '<div class="pbox"><small>Zimmet</small><b>Eşofman takımı · M beden</b></div>'+
+  '<div class="pbox"><small>Kadro durumu</small><b><span class="pill ok">İLK 11</span> Forma no: 8</b></div>'+
+  '<div class="pbox"><small>İdman katılımı</small><b>9 / 10 idman</b><div class="bar" style="margin-top:6px"><i style="width:90%"></i></div></div>'+
+  '<div class="pbox"><small>Son ölçüm</small><b>30 m sürat · önceki ölçümden iyi</b></div>'+
   '<div class="pbox" style="background:var(--card)"><small style="color:var(--ink)">Yeni karne</small><b>Antrenör karneyi paylaştı</b></div>'+
-  '</div><div class="phone-nav"><span class="on">Ana sayfa</span><span>Maçlar</span><span>Gelişim</span><span>Aidat</span></div></div>';
+  '</div><div class="phone-nav">'+(ath?'<span class="on">Ana sayfa</span><span>Takvim</span><span>Maçlarım</span><span>Gelişimim</span>':'<span class="on">Ana sayfa</span><span>Takvim</span><span>Oyuncu kartı</span><span>Gelişimi</span>')+'</div></div>';
 }
 function reportCard(){
   var rows=[['Teknik',8],['Taktik',7],['Fiziksel',8],['Mental',9],['Takım oyunu',9]],s='';

@@ -96,9 +96,24 @@ shield:function(){
   return '<path d="M60 10l40 14v32c0 26-16 42-40 54C36 98 20 82 20 56V24z" fill="'+Y+'" stroke="'+INK+'" stroke-width="5" stroke-linejoin="round"/>'+
   '<path d="M60 10v100" stroke="'+INK+'" stroke-width="4"/><path d="M38 52l14 14 28-30" stroke="'+INK+'" stroke-width="7" fill="none"/>';}
 };
-var IMG={ball:'top',boot:'krampon',whistle:'duduk',flag:'bayrak',cone:'konik',bib:'forma',cards:'kartlar',clip:'pano',shield:'eldiven',glove:'eldiven',goal:'kupa',trophy:'kupa'};
-function img(name,cls,label){return '<img class="il'+(cls?' '+cls:'')+'" src="img/'+IMG[name]+'.webp" alt="'+(label||'')+'" loading="lazy" decoding="async">';}
-function art(name,cls,label){if(IMG[name])return img(name,cls,label);return '<svg class="'+(cls||'')+'" viewBox="0 0 120 120" role="'+(label?'img':'presentation')+'"'+(label?' aria-label="'+label+'"':' aria-hidden="true"')+'>'+OBJ[name]()+'</svg>';}
+/* ---------- saha çizgisi illüstrasyonları (kutu zemini üzerinde) ---------- */
+var LN='stroke="'+INK+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+var LM='#C5F438';
+function dot(x,y,r,n){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||9)+'" fill="'+LM+'" stroke="'+INK+'" stroke-width="3"/>'+(n!=null?'<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="12" fill="'+INK+'">'+n+'</text>':'');}
+function cross(x,y){return '<path d="M'+(x-6)+' '+(y-6)+'l12 12M'+(x+6)+' '+(y-6)+'l-12 12" '+LN+' opacity=".55"/>';}
+var FR={
+ center:function(){return '<path d="M120 14v132" '+LN+'/><circle cx="120" cy="80" r="40" '+LN+'/><circle cx="120" cy="80" r="3.5" fill="'+INK+'"/>'+dot(160,80,9)+'<path d="M24 14h192M24 146h192" '+LN+' opacity=".35"/>';},
+ box:function(){return '<path d="M30 14v132M30 14h180v132H30" '+LN+' opacity=".35"/><path d="M30 38h72v84H30zM30 62h28v36H30z" '+LN+'/><path d="M102 56a30 30 0 0 1 0 48" '+LN+'/><circle cx="82" cy="80" r="3.5" fill="'+INK+'"/>'+dot(140,58,9,9)+'<path d="M148 62Q190 80 176 108" '+LN+' stroke-dasharray="7 7"/>'+cross(176,108);},
+ goal:function(){return '<path d="M60 128V44h120v84" '+LN+'/><path d="M84 44v84M108 44v84M132 44v84M156 44v84M60 68h120M60 92h120" '+LN+' opacity=".28"/><path d="M30 128h180" '+LN+'/>'+dot(120,112,9)+'<path d="M120 138V120" '+LN+' opacity="0"/>';},
+ corner:function(){return '<path d="M30 20h180M30 20v120" '+LN+' opacity=".35"/><path d="M30 44a24 24 0 0 0 24-24" '+LN+'/><path d="M30 20L22 10" '+LN+'/>'+dot(44,32,7)+'<path d="M56 34Q130 -4 176 66" '+LN+' stroke-dasharray="7 7"/>'+dot(176,72,9,9)+cross(150,98)+cross(196,100);},
+ run:function(){return '<path d="M24 24h192M24 136h192" '+LN+' opacity=".35"/><path d="M40 120Q90 120 120 70T196 40" '+LN+' stroke-dasharray="7 7"/><path d="M186 34l12 4-6 11" '+LN+'/>'+dot(40,120,9,7)+cross(112,52)+cross(142,96);},
+ drill:function(){var s='<path d="M24 120h192" '+LN+' opacity=".35"/>',i;for(i=0;i<5;i++){s+='<path d="M'+(48+i*36)+' 118l8-18 8 18z" fill="'+LM+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';}return s+'<path d="M30 70Q56 40 84 70T156 70T214 70" '+LN+' stroke-dasharray="7 7"/>'+dot(30,70,9);},
+ formation:function(){var P=[[120,128],[40,104],[96,104],[144,104],[200,104],[64,70],[120,70],[176,70],[40,34],[120,26],[200,34]],s='<path d="M20 14h200v132H20zM20 80h200" '+LN+' opacity=".3"/>',i;P.forEach(function(p,i){s+=dot(p[0],p[1],10,i+1);});return s;},
+ board:function(){return '<path d="M14 10h212v140H14zM120 10v140" '+LN+' opacity=".35"/><circle cx="120" cy="80" r="26" '+LN+' opacity=".5"/>'+dot(54,80,9,1)+dot(84,48,9,4)+dot(84,112,9,5)+dot(120,80,9,8)+dot(160,52,9,7)+dot(160,108,9,11)+dot(190,80,9,9)+'<path d="M96 80Q118 40 148 52" '+LN+' stroke-dasharray="6 6"/><path d="M172 80h18" '+LN+'/>'+cross(204,52)+cross(204,108);}
+};
+var IMG={ball:'center',boot:'run',whistle:'corner',flag:'corner',cone:'drill',bib:'formation',cards:'box',clip:'board',shield:'goal',glove:'goal',goal:'goal',trophy:'center'};
+function art(name,cls,label){var f=FR[IMG[name]||name];if(!f)return '';return '<svg class="il'+(cls?' '+cls:'')+'" viewBox="0 0 240 160" role="'+(label?'img':'presentation')+'"'+(label?' aria-label="'+label+'"':' aria-hidden="true"')+'>'+f()+'</svg>';}
+function img(name,cls,label){return art(name,cls,label);}
 
 /* ---------- saha + taktik tahtası ---------- */
 function pitchLines(sw){
