@@ -818,6 +818,7 @@ body.kg-lock{overflow:hidden}
 
 
 
+
 /* v31-css-başla */
 /* ===== v3.1 görünümü: yan menü, gösterge ana sayfa, zemin rengi, logo ===== */
 :root{--ch-bg:#ffffff;--ch-panel:#f5f5f7;--ch-ink:#111114;--ch-text:#3d3d45;--ch-muted:#62626a;--ch-line:#e5e5ea;--ch-hover:#f5f5f7;--ch-sel:#101d34;--ch-sel-ink:#ffffff;--ch-sel-ic:#c5f438;--ch-box:#101d34;--ch-box-ink:#c5f438;--ch-focus:#101d34}
@@ -1677,7 +1678,7 @@ const KITS={lacivert:{n:'Lacivert',c:'#1f2d5a'},altin:{n:'Altın sarı',c:'#d9a6
   yesil:{n:'Yeşil',c:'#2e8b3d'},turuncu:{n:'Turuncu',c:'#ef6c00'},siyah:{n:'Siyah',c:'#16181d'},gri:{n:'Gri',c:'#8a8f98'},mor:{n:'Mor',c:'#6a3d9a'}};
 function jersey(k,size=34){const c=(KITS[k]||KITS.gri).c;return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3.5L4 7.5l3 6 3-1.5V29h12V12l3 1.5 3-6-7-4c-1 1.8-2.8 2.8-5 2.8s-4-1-5-2.8z" fill="${c}" stroke="var(--muted)" stroke-width="1.1" stroke-linejoin="round"/></svg>`}
 const EVT=[{t:'goal',l:'Gol'},{t:'opp',l:'Rakip gol'},{t:'sub',l:'Oyuncu değişikliği'},{t:'yellow',l:'Sarı kart'},{t:'red',l:'Kırmızı kart'}];
-const STATUS={planned:['warn','Esame bekleniyor'],squad:['good','Esame hazır'],played:['neu','Oynandı']};
+const STATUS={planned:['warn','Maç kadrosu bekleniyor'],squad:['good','Maç kadrosu hazır'],played:['neu','Oynandı']};
 const isCoach=()=>UI.role==='coach';
 const nmShort=id=>{const p=byId(id);return p?esc(p.first[0]+'. '+p.last):'?'};
 const nmFull=id=>{const p=byId(id);if(!p)return '?';const n=NUMS&&NUMS[id];return `${n?'#'+n+' ':''}${esc(pName(p))}`};
@@ -1701,9 +1702,9 @@ const score=m=>({us:m.events.filter(e=>e.type==='goal').length,them:m.events.fil
 function upcomingRow(m){
   const t=TEAM[m.team], [cls,lab]=STATUS[m.status];
   let act='';
-  if(m.status==='planned')act=isCoach()?`<button class="btn gold big" data-act="sqStart" data-id="${m.id}">${IC.players}Esame gir</button>`:'<span class="muted" style="font-size:13px">Esameyi antrenör girecek</span>';
+  if(m.status==='planned')act=isCoach()?`<button class="btn gold big" data-act="sqStart" data-id="${m.id}">${IC.players}Maç kadrosunu gir</button>`:'<span class="muted" style="font-size:13px">Maç kadrosunu antrenör girecek</span>';
   else{
-    act=`<button class="btn sm" data-act="mDetail" data-id="${m.id}">Esameyi gör</button>${isCoach()?`<button class="btn sm" data-act="sqStart" data-id="${m.id}">Esameyi düzenle</button>`:''}`;
+    act=`<button class="btn sm" data-act="mDetail" data-id="${m.id}">Maç kadrosunu gör</button>${isCoach()?`<button class="btn sm" data-act="sqStart" data-id="${m.id}">Maç kadrosunu düzenle</button>`:''}`;
     if(can.staff())act+=`<button class="btn pri ${m.date<=TODAY?'big':''}" data-act="stStart" data-id="${m.id}">Maç bilgilerini gir</button>`;
   }
   if(can.staff())act=`<button class="btn sm" data-act="scoutEdit" data-id="${m.id}">${m.scout?'Rakip notu ✓':'Rakip notu ekle'}</button>`+act;
@@ -1726,7 +1727,7 @@ function vMatches(){
     <div class="seg">${[{id:'all',name:'Tümü'},...ft].map(t=>`<button class="${UI.mTeam===t.id?'on geldi':''}" data-act="mTeam" data-t="${t.id}">${t.name}</button>`).join('')}</div>
     ${can.enter()?'<button class="btn pri" data-act="newFx">+ Fikstüre maç ekle</button>':''}
   </div>
-  <div class="card"><div class="row between"><h3 style="margin:0">Yaklaşan maçlar</h3><span class="muted" style="font-size:13px">Önce esame, maçtan sonra istatistik</span></div>
+  <div class="card"><div class="row between"><h3 style="margin:0">Yaklaşan maçlar</h3><span class="muted" style="font-size:13px">Önce maç kadrosu, maçtan sonra istatistik</span></div>
     ${up.map(upcomingRow).join('')||'<div class="empty">Fikstürde bekleyen maç yok.</div>'}</div>
   <div class="row" style="gap:8px"><span class="pill good">${rec.w} galibiyet</span><span class="pill neu">${rec.d} beraberlik</span><span class="pill bad">${rec.l} mağlubiyet</span></div>
   <div class="card"><h3>Oynanan maçlar</h3><div class="tbl-wrap"><table><thead><tr><th>Tarih</th><th>Takım</th><th>Rakip</th><th>Saha</th><th class="r">Skor</th><th>Gol</th><th>Kart</th><th></th></tr></thead><tbody>
@@ -1770,7 +1771,7 @@ function vSquadSheet(){
         <button class="chipb round ${d.cap===p.id?'on cap':''}" data-act="sqCap" data-id="${p.id}" ${r!=='xi'?'disabled':''} title="Kaptan" aria-label="Kaptan">C</button>
       </div></div>`}).join('')}
   </div>
-  <div class="actionbar"><span class="num">İlk 11 <b>${d.xi.length}</b>/11 · Yedek <b>${d.bench.length}</b>/10 · Kaleci ${d.gk?'<b class="pos">✓</b>':'<b class="neg">—</b>'} · Kaptan ${d.cap?'<b class="pos">✓</b>':'<b class="neg">—</b>'}</span><button class="btn gold" data-act="sqSave">Esameyi kaydet ve kapat</button></div>`;
+  <div class="actionbar"><span class="num">İlk 11 <b>${d.xi.length}</b>/11 · Yedek <b>${d.bench.length}</b>/10 · Kaleci ${d.gk?'<b class="pos">✓</b>':'<b class="neg">—</b>'} · Kaptan ${d.cap?'<b class="pos">✓</b>':'<b class="neg">—</b>'}</span><button class="btn gold" data-act="sqSave">Maç kadrosunu kaydet ve kapat</button></div>`;
 }
 
 /* --- maç bilgileri --- */
@@ -1825,7 +1826,7 @@ function matchDetail(m){
   ${sq?`<div class="grid g2e">
     <div class="card"><div class="row between"><h3 style="margin:0">İlk 11</h3><span class="row" style="gap:6px">${jersey(sq.kit,30)}<span class="muted" style="font-size:13px">${KITS[sq.kit].n}</span></span></div>${list(sq.xi)}</div>
     <div class="card"><div class="row between"><h3 style="margin:0">Yedekler</h3><span class="row" style="gap:6px">${jersey(sq.gkKit,30)}<span class="muted" style="font-size:13px">Kaleci: ${KITS[sq.gkKit].n}</span></span></div>${list(sq.bench)||'<div class="muted">Yedek yok</div>'}</div>
-  </div>`:'<div class="empty">Esame henüz girilmedi.</div>'}
+  </div>`:'<div class="empty">Maç kadrosu henüz girilmedi.</div>'}
   ${m.events.length?`<div class="card"><h3>Maç akışı</h3>${[...m.events].sort((a,b)=>a.min-b.min).map(e=>`<div class="evrow"><span class="evmin">${e.min}'</span><span class="evtx">${evText(e)}</span><span></span></div>`).join('')}</div>`:''}
   ${m.status==='played'?`<div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">Oyuncu istatistikleri ve puanlar</h3>${can.enter()?`<button class="btn sm ${isRated(m)?'':'pri'}" data-act="mRateStart" data-id="${m.id}">${isRated(m)?'Puanları düzenle':'Oyunculara puan ver'}</button>`:''}</div>${statsTable(m,m.apps)}</div>`:''}
   ${m.status==='played'?`<div class="card"><div class="row between"><h3 style="margin:0">Maç raporu</h3>${can.enter()?`<button class="btn sm ${m.report?'':'pri'}" data-act="reportEdit" data-id="${m.id}">${m.report?'Düzenle':'Rapor yaz'}</button>`:''}</div>${m.report?reportView(m):'<div class="muted" style="margin-top:8px">Henüz rapor yazılmadı.</div>'}</div>`:''}
@@ -1839,7 +1840,7 @@ function fxForm(){
    <label>Tarih<input type="date" name="date" value="${iso(ymd(TODAY)+6*864e5)}" required></label>
    <label>Saat<input type="text" name="time" value="15:00" pattern="[0-2][0-9]:[0-5][0-9]" placeholder="15:00"></label>
    <label>Saha<select name="venue"><option>İç saha</option><option>Deplasman</option></select></label>
-   <div class="full row between"><span class="muted">Esameyi maçtan önce antrenör girer.</span><button class="btn pri" type="submit">Fikstüre ekle</button></div></form>`;
+   <div class="full row between"><span class="muted">Maç kadrosunu maçtan önce antrenör girer.</span><button class="btn pri" type="submit">Fikstüre ekle</button></div></form>`;
 }
 
 /* ---------- antrenman planı ---------- */
@@ -2158,10 +2159,10 @@ function allowedViews(){
 function todayMatchCard(m){
   const t=TEAM[m.team], sus=(DISC.susp[m.id]||new Set()).size;
   let act;
-  if(m.status==='planned')act=`<button class="btn gold big" data-act="sqStart" data-id="${m.id}">${IC.players}Esame gir</button>`;
-  else if(m.status==='squad')act=`<button class="btn sm" data-act="sqStart" data-id="${m.id}">Esameyi düzenle</button><button class="btn pri big" data-act="stStart" data-id="${m.id}">${IC.matches}Maç bilgilerini gir</button>`;
+  if(m.status==='planned')act=`<button class="btn gold big" data-act="sqStart" data-id="${m.id}">${IC.players}Maç kadrosunu gir</button>`;
+  else if(m.status==='squad')act=`<button class="btn sm" data-act="sqStart" data-id="${m.id}">Maç kadrosunu düzenle</button><button class="btn pri big" data-act="stStart" data-id="${m.id}">${IC.matches}Maç bilgilerini gir</button>`;
   else act=`<span class="pill good">Maç bitti · ${m.us} - ${m.them}</span><button class="btn sm" data-act="stStart" data-id="${m.id}">Bilgileri düzelt</button><button class="btn sm" data-act="reportEdit" data-id="${m.id}">${m.report?'Maç raporu ✓':'Maç raporu yaz'}</button><button class="btn ${isRated(m)?'sm':'gold big'}" data-act="mRateStart" data-id="${m.id}">${isRated(m)?'Puanlar ✓':'Oyunculara puan ver'}</button>`;
-  const state=m.status==='planned'?'Esame henüz girilmedi':m.status==='squad'?(m.events.length?`Maç sürüyor · ${m.events.length} olay girildi`:'Esame hazır · maç başlayınca gol, değişiklik ve kartları buradan gir'):(isRated(m)?'Maç tamamlandı · oyuncu puanları verildi':'Maç tamamlandı · oyuncu puanları bekleniyor');
+  const state=m.status==='planned'?'Maç kadrosu henüz girilmedi':m.status==='squad'?(m.events.length?`Maç sürüyor · ${m.events.length} olay girildi`:'Maç kadrosu hazır · maç başlayınca gol, değişiklik ve kartları buradan gir'):(isRated(m)?'Maç tamamlandı · oyuncu puanları verildi':'Maç tamamlandı · oyuncu puanları bekleniyor');
   return `<div class="card focus">
     <div class="row between"><span class="pill warn">Bugün maç var</span><span class="muted">${m.time||''} · ${m.venue}</span></div>
     <h2 style="margin-top:10px">${t.name} – ${esc(m.opp)}</h2>
@@ -2238,7 +2239,7 @@ function vMatches(){
   const tm=todayMatches();
   if(tm.length)return tm.map(todayMatchCard).join('');
   const nm=myTeamObjs().map(t=>upcomingMatch(t.id)).filter(Boolean).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];
-  return `<div class="card empty-state"><h3>Bugün maçın yok</h3><p class="muted">${nm?`Sıradaki maç: <b>${TEAM[nm.team].name} – ${esc(nm.opp)}</b> · ${dayLabel(nm.date)} ${nm.time||''}. Esame ve maç bilgileri maç günü burada açılır.`:'Fikstürde bekleyen maçın yok.'}</p></div>`;
+  return `<div class="card empty-state"><h3>Bugün maçın yok</h3><p class="muted">${nm?`Sıradaki maç: <b>${TEAM[nm.team].name} – ${esc(nm.opp)}</b> · ${dayLabel(nm.date)} ${nm.time||''}. Maç kadrosu ve maç bilgileri maç günü burada açılır.`:'Fikstürde bekleyen maçın yok.'}</p></div>`;
 }
 function vMatchesAdmin(){
   const ft=TEAMS.filter(t=>t.dur), flt=m=>UI.mTeam==='all'||m.team===UI.mTeam;
@@ -2248,7 +2249,7 @@ function vMatchesAdmin(){
     return `<div class="fx"><div class="fx-date"><b>${d} ${MNS[mo-1]}</b><span>${DOWS[dowOf(m.date)]} ${m.time||''}</span></div>
       <div class="grow" style="min-width:180px"><b>${t?t.name:''}</b> <span class="muted">vs</span> <b>${esc(m.opp)}</b><div class="muted" style="font-size:13px">${m.venue} · Antrenör: ${coachesOf(m.team).map(c=>esc(c.name)).join(', ')||'—'}</div></div>
       <span class="pill ${m.date===TODAY?'warn':cls}">${m.date===TODAY?'Bugün · ':''}${lab}</span>
-      <div class="tact">${m.squad?`<button class="btn sm" data-act="mDetail" data-id="${m.id}">Esameyi gör</button>`:''}${m.status==='planned'?`<button class="btn sm danger" data-act="fxDel" data-id="${m.id}">${UI.pendDel===m.id?'Silmeyi onayla':'Fikstürden sil'}</button>`:''}</div></div>`};
+      <div class="tact">${m.squad?`<button class="btn sm" data-act="mDetail" data-id="${m.id}">Maç kadrosunu gör</button>`:''}${m.status==='planned'?`<button class="btn sm danger" data-act="fxDel" data-id="${m.id}">${UI.pendDel===m.id?'Silmeyi onayla':'Fikstürden sil'}</button>`:''}</div></div>`};
   return `<div class="lockbox">Esame, maç olayları ve raporlar antrenörler tarafından maç günü girilir. Fikstürü antrenörler ekler; yönetici maçları ve sonuçları görür.</div>
   <div class="row between">
     <div class="seg">${[{id:'all',name:'Tümü'},...ft].map(t=>`<button class="${UI.mTeam===t.id?'on geldi':''}" data-act="mTeam" data-t="${t.id}">${t.name}</button>`).join('')}</div>
@@ -2454,7 +2455,7 @@ function vMatches(){
   if(UI.mMode==='stats')return vStatsSheet();
   if(UI.role!=='coach')return vMatchesAdmin();
   const tm=todayMatches();
-  return `${tm.length?tm.map(todayMatchCard).join(''):'<div class="card empty-state"><h3>Bugün maçın yok</h3><p class="muted">Esame ve maç bilgileri maç günü burada açılır. İleri tarihli maçlar Fikstür sekmesinde.</p></div>'}
+  return `${tm.length?tm.map(todayMatchCard).join(''):'<div class="card empty-state"><h3>Bugün maçın yok</h3><p class="muted">Maç kadrosu ve maç bilgileri maç günü burada açılır. İleri tarihli maçlar Fikstür sekmesinde.</p></div>'}
     ${myTeamObjs().filter(t=>t.dur).map(teamMatchStatsCard).join('')}`;
 }
 /* Fikstür: sadece görüntüleme (antrenörün kendi takımları) */
@@ -2465,7 +2466,7 @@ function vFixture(){
     return `<div class="fx"><div class="fx-date"><b>${d} ${MNS[mo-1]}</b><span>${DOWS[dowOf(m.date)]} ${m.time||''}</span></div>
       <div class="grow" style="min-width:180px"><b>${t.name}</b> <span class="muted">vs</span> <b>${esc(m.opp)}</b><div class="muted" style="font-size:13px">${m.venue}</div></div>
       ${m.date===TODAY?'<span class="pill warn">Bugün</span>':`<span class="pill neu">${dayLabel(m.date)}</span>`}</div>`}).join('')||'<div class="empty">Fikstürde bekleyen maç yok.</div>'}
-    <div class="muted" style="font-size:12.5px;margin-top:8px">Fikstürü yönetici belirler. Esame ve maç bilgileri maç günü Maçlar sekmesinden girilir.</div></div>`;
+    <div class="muted" style="font-size:12.5px;margin-top:8px">Fikstürü yönetici belirler. Maç kadrosu ve maç bilgileri maç günü Maçlar sekmesinden girilir.</div></div>`;
 }
 function vHomePlayer(){
   const p=byId(S.playerPid); if(!p)return '<div class="empty">Sporcu kaydı bulunamadı.</div>';
@@ -2573,7 +2574,7 @@ function vMatches(){
   const head=subTabs('mTab',[['today','Bugün'],['hist','Geçmiş maçlar']]);
   if(UI.mTab==='hist')return head+mHistory();
   const tm=todayMatches();
-  return head+`${tm.length?tm.map(todayMatchCard).join(''):'<div class="card empty-state"><h3>Bugün maçın yok</h3><p class="muted">Esame ve maç bilgileri maç günü burada açılır. Önceki maçlar "Geçmiş maçlar" sekmesinde, ileri tarihli maçlar Fikstür sekmesinde.</p></div>'}
+  return head+`${tm.length?tm.map(todayMatchCard).join(''):'<div class="card empty-state"><h3>Bugün maçın yok</h3><p class="muted">Maç kadrosu ve maç bilgileri maç günü burada açılır. Önceki maçlar "Geçmiş maçlar" sekmesinde, ileri tarihli maçlar Fikstür sekmesinde.</p></div>'}
     ${myTeamObjs().filter(t=>t.dur).map(teamMatchStatsCard).join('')}`;
 }
 function mHistoryCur(){
@@ -2677,7 +2678,7 @@ function fixtureMain(){
       ${histTeamFilter()}</div>
     ${sel.filter(id=>TEAM[id]&&TEAM[id].dur).map(id=>{const list=src.filter(m=>m.team===id);return `<div class="card"><div class="row between"><h3 style="margin:0">${TEAM[id].name} · ${UI.fxSeason} fikstürü</h3><span class="muted">${list.length} maç</span></div>
       ${recordGrid(seasonRecord(list),cur)}<div style="margin-top:12px">${fixtureTable(list)}</div></div>`}).join('')||'<div class="card empty">Takımlarının maç fikstürü yok.</div>'}
-    <div class="muted" style="font-size:12.5px">Fikstürü yönetici belirler. Esame ve maç bilgileri maç günü Maçlar sekmesinden girilir.</div>`;
+    <div class="muted" style="font-size:12.5px">Fikstürü yönetici belirler. Maç kadrosu ve maç bilgileri maç günü Maçlar sekmesinden girilir.</div>`;
 }
 
 /* Sporcu: Maçlarım › Fikstür */
@@ -3143,7 +3144,7 @@ const ACT={
   invRet:el=>{const a=S.assigns.find(x=>x.id===el.dataset.id);if(!a||a.ret)return;a.ret=TODAY;const i=itemById(a.item);if(i)i.qty+=a.qty;logMove({item:a.item,kind:'iade',qty:a.qty,pid:a.pid});save();
     const open=document.getElementById('modal').classList.contains('open');render();if(open&&el.dataset.pid)openPlayer(el.dataset.pid);toast('İade alındı, stoğa eklendi')},
   newFx:()=>openModal('Fikstüre maç ekle',fxForm()),
-  sqStart:el=>{const m=S.matches.find(x=>x.id===el.dataset.id);if(!can.enter()){toast('Esameyi sadece antrenör girer');return}const q=m.squad;
+  sqStart:el=>{const m=S.matches.find(x=>x.id===el.dataset.id);if(!can.enter()){toast('Maç kadrosunu sadece antrenör girer');return}const q=m.squad;
     UI.mx={mid:m.id,xi:q?[...q.xi]:[],bench:q?[...q.bench]:[],gk:q?q.gk:null,cap:q?q.cap:null,kit:q?q.kit:(m.venue==='İç saha'?'lacivert':'beyaz'),gkKit:q?q.gkKit:'yesil',nums:q&&q.nums?{...q.nums}:{}};
     closeModal();UI.view='matches';UI.mMode='squad';render();window.scrollTo(0,0)},
   mBack:()=>{UI.mMode=null;UI.mx=null;render();window.scrollTo(0,0)},
@@ -3159,7 +3160,7 @@ const ACT={
   sqGk:el=>{UI.mx.gk=UI.mx.gk===el.dataset.id?null:el.dataset.id;render()},
   sqCap:el=>{UI.mx.cap=UI.mx.cap===el.dataset.id?null:el.dataset.id;render()},
   sqSave:()=>{const d=UI.mx;
-    const sus=DISC.susp[d.mid]||new Set();if([...d.xi,...d.bench].some(id=>sus.has(id))){toast('Esamede cezalı oyuncu var, çıkarman gerekiyor');return}
+    const sus=DISC.susp[d.mid]||new Set();if([...d.xi,...d.bench].some(id=>sus.has(id))){toast('Maç kadrosunda cezalı oyuncu var, çıkarman gerekiyor');return}
     const sel=[...d.xi,...d.bench], nn=sel.map(id=>+d.nums[id]), bad=nn.filter(n=>!(n>=1&&n<=99)).length, dup=nn.length!==new Set(nn).size;
     const err=bad?`${bad} oyuncunun forma numarası eksik (1-99)`:dup?'Aynı forma numarası iki oyuncuya verilmiş':d.xi.length!==11?`İlk 11'de ${d.xi.length} oyuncu var, 11 olmalı`:!d.gk?'Kaleciyi seç':!d.cap?'Kaptanı seç':d.kit===d.gkKit?'Kaleci forması takım formasından farklı olmalı':'';
     if(err){toast(err);return}
@@ -3459,7 +3460,7 @@ function coachPending(){
 /* ---------- ana sayfalar ---------- */
 function adminToday(){
   const ms=S.matches.filter(m=>m.date===TODAY&&TEAM[m.team]),tt=todayTeams();
-  const rows=[...ms.map(m=>item({lead:ib(I.ball,''),title:`${esc(TEAM[m.team].name)} – ${esc(m.opp)}`,sub:`Maç · ${m.time||''} · ${esc(m.venue)}`,pills:m.status==='played'?`<span class="pill good">Bitti ${m.us}-${m.them}</span>`:m.status==='squad'?'<span class="pill good">Esame hazır</span>':'<span class="pill warn">Esame girilmedi</span>',v:'matches',set:{mTeam:'all'}})),
+  const rows=[...ms.map(m=>item({lead:ib(I.ball,''),title:`${esc(TEAM[m.team].name)} – ${esc(m.opp)}`,sub:`Maç · ${m.time||''} · ${esc(m.venue)}`,pills:m.status==='played'?`<span class="pill good">Bitti ${m.us}-${m.them}</span>`:m.status==='squad'?'<span class="pill good">Maç kadrosu hazır</span>':'<span class="pill warn">Maç kadrosunu girilmedi</span>',v:'matches',set:{mTeam:'all'}})),
     ...tt.map(t=>{const tr=findTr(t.id,TODAY),s=hasAtt(tr)&&trSum(tr);return item({lead:ib(I.training,'soft'),title:`${esc(t.name)} idmanı`,sub:`${t.time} · ${coachNames(t.id)}`,pills:s?`<span class="pill good">${s.a}/${s.n} geldi</span>`:'<span class="pill neu">Yoklama bekleniyor</span>',v:'training',set:{atab:'program'}})})];
   return `<section class="block">${shead('Bugün')}<div class="stack">${rows.join('')||'<div class="nothing">Bugün maç veya idman yok.</div>'}</div></section>`;
 }
@@ -3619,8 +3620,8 @@ function openEvent(d){
       if(m.date===TODAY)return openModal('Bugünkü maç',todayMatchCard(m));
       if(m.status!=='played'){
         const past=m.date<TODAY;
-        return openModal(title,facts([['Tarih',fullDay(m.date)],['Saat',m.time],['Saha',m.venue],['Durum',STATUS[m.status][1]]])+(past?'':'<div class="lockbox">Esame ve maç bilgileri maç günü açılır.</div>'),
-          past?`<button class="btn" data-act="sqStart" data-id="${m.id}">Esame gir</button><button class="btn pri" data-act="stStart" data-id="${m.id}">Maç bilgilerini gir</button>`:`<button class="btn pri" data-act="scoutEdit" data-id="${m.id}">${m.scout?'Rakip notunu düzenle':'Rakip notu ekle'}</button>`);
+        return openModal(title,facts([['Tarih',fullDay(m.date)],['Saat',m.time],['Saha',m.venue],['Durum',STATUS[m.status][1]]])+(past?'':'<div class="lockbox">Maç kadrosu ve maç bilgileri maç günü açılır.</div>'),
+          past?`<button class="btn" data-act="sqStart" data-id="${m.id}">Maç kadrosunu gir</button><button class="btn pri" data-act="stStart" data-id="${m.id}">Maç bilgilerini gir</button>`:`<button class="btn pri" data-act="scoutEdit" data-id="${m.id}">${m.scout?'Rakip notunu düzenle':'Rakip notu ekle'}</button>`);
       }
       return ACT.mDetail({dataset:{id}});
     }
@@ -4490,7 +4491,7 @@ async function kgBoot(){
   if(hashErr){try{history.replaceState(null,'',location.pathname)}catch(e){}
     return authScreen('login',{err:/expired|invalid/i.test(hashErr)?'Bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapmayı dene veya yeni bağlantı iste.':'Bağlantı doğrulanamadı.'})}
   if(hashType==='recovery'||LIVE.mode==='recovery'){try{history.replaceState(null,'',location.pathname)}catch(e){};if(session)return authScreen('reset')}
-  if(!session)return authScreen(location.hash==='#kayit'?'signup':'login');
+  if(!session)return authScreen(location.hash==='#kayit'?'signup':location.hash==='#sifre'?'forgot':'login');
   if(hashType==='signup'){try{history.replaceState(null,'',location.pathname)}catch(e){}}
   await afterLogin(hashType==='signup'?'Hesabın doğrulandı. Hoş geldin!':'');
 }
