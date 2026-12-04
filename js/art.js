@@ -36,7 +36,7 @@ function icon(n,sw){return '<svg viewBox="0 0 24 24" fill="none" stroke="current
 
 /* ---------- logo ---------- */
 function ring(){return '<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10"/><path d="M50.0 33.0L50.0 12.0M66.2 44.7L86.1 38.3M60.0 63.8L72.3 80.7M40.0 63.8L27.7 80.7M33.8 44.7L13.9 38.3" stroke="currentColor" stroke-width="6" stroke-linecap="butt" fill="none"/><polygon points="50.0,33.0 66.2,44.7 60.0,63.8 40.0,63.8 33.8,44.7" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>';}
-function logoMark(){return '<img class="logo-go" src="img/marka/kulupgo-ikon-180.png" width="180" height="180" alt="KulüpGO">';}
+function logoMark(){return '<img class="logo-go" src="img/marka/kulupgo-ikon-192.png" width="192" height="192" alt="KulüpGO">';}
 function logo(){return '<a class="logo" href="#" aria-label="KulüpGO ana sayfa"><img src="img/marka/kulupgo-logo-acik-zemin.png" width="720" height="177" alt="KulüpGO"></a>';}
 
 /* ---------- yardımcı ---------- */

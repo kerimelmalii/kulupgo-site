@@ -28,7 +28,7 @@ function rpc(fn,a){return kg.rpc(fn,a||{},{auth:true,timeout:30000})}
 
 /* ---------- giriş ---------- */
 function loginView(msg){
-  $('root').innerHTML='<div class="login"><div class="logo"><i>K</i>KulüpGO <small>Yönetim</small></div><h1 style="margin-top:22px">Yönetici girişi</h1><p class="sub" style="margin-top:6px">Bu sayfa yalnızca KulüpGO ekibi içindir.</p>'+
+  $('root').innerHTML='<div class="login"><div class="logo"><img src="/marka/kulupgo-logo-acik-zemin.png" alt="KulüpGO" height="26"><small>Yönetim</small></div><h1 style="margin-top:22px">Yönetici girişi</h1><p class="sub" style="margin-top:6px">Bu sayfa yalnızca KulüpGO ekibi içindir.</p>'+
   '<form id="lf" novalidate><input type="email" name="e" placeholder="E-posta" autocomplete="username" aria-label="E-posta" maxlength="120"><input type="password" name="p" placeholder="Şifre" autocomplete="current-password" aria-label="Şifre" maxlength="72"><p class="err" id="le" role="alert">'+esc(msg||'')+'</p><button class="btn pri" type="submit" style="min-height:50px">Giriş yap</button></form></div>';
   $('lf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,b=f.querySelector('button');b.disabled=true;
     kg.auth.signInWithPassword({email:f.e.value.trim().toLowerCase(),password:f.p.value}).then(function(r){b.disabled=false;if(r.error)return $('le').textContent=/invalid/i.test(r.error.message)?'E-posta veya şifre hatalı.':/confirm/i.test(r.error.message)?'E-posta doğrulanmamış.':'Giriş yapılamadı.';boot()})});
@@ -47,7 +47,7 @@ function boot(){
 }
 function shell(){
   var ov=cache.ov||{};
-  $('root').innerHTML='<header class="top"><div class="in"><div class="logo"><i>K</i>KulüpGO <small>Yönetim</small></div><span class="grow"></span><span class="who">'+esc(me.email)+'</span><button class="btn sm" data-a="refresh">Yenile</button><button class="btn sm" data-a="out">Çıkış</button></div>'+
+  $('root').innerHTML='<header class="top"><div class="in"><div class="logo"><img src="/marka/kulupgo-logo-acik-zemin.png" alt="KulüpGO" height="26"><small>Yönetim</small></div><span class="grow"></span><span class="who">'+esc(me.email)+'</span><button class="btn sm" data-a="refresh">Yenile</button><button class="btn sm" data-a="out">Çıkış</button></div>'+
   '<nav class="tabs" aria-label="Bölümler">'+[['ozet','Özet'],['kulupler','Kulüpler'],['kullanicilar','Kullanıcılar'],['talepler','Talepler'+(ov.leads_new?'<b>'+ov.leads_new+'</b>':'')],['olaylar','Olay kaydı']].map(function(t){return '<button data-a="tab" data-t="'+t[0]+'" aria-pressed="'+(tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</nav></header><main id="main" tabindex="-1"></main>';
 }
 function show(t){tab=t;document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});

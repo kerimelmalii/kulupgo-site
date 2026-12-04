@@ -26,17 +26,23 @@ def save(im,name,w=None):
     im.save(os.path.join(OUT,name),optimize=True);return im
 save(koyu,'kulupgo-logo-koyu-zemin.png',720);save(acik,'kulupgo-logo-acik-zemin.png',720)
 save(go,'kulupgo-go-acik-zemin.png',300);save(go_koyu,'kulupgo-go-koyu-zemin.png',300)
-# uygulama ikonu: panodaki ikon (612–894, 743–1023), lacivert yuvarlak kare + lime GO
-ic=src[743:1024,612:895];S=4;h,w=ic.shape[:2]
-inner=ic[20:-20,20:-20];ai=alpha(inner,np.median(inner[(inner[:,:,2]<110)&(inner[:,:,1]>180)],0));ai[ai<.06]=0;ai[ai>.94]=1
-big=Image.new('RGBA',(w*S,h*S),(0,0,0,0));ImageDraw.Draw(big).rounded_rectangle([0,0,w*S-1,h*S-1],radius=70*S,fill=tuple(NAVY.astype(int))+(255,))
-base=big.resize((w,h),Image.LANCZOS)
-lay=np.zeros((h,w,4),np.uint8);lay[20:-20,20:-20,:3]=LIME;lay[20:-20,20:-20,3]=(ai*255).round()
-icon=Image.alpha_composite(base,Image.fromarray(lay,'RGBA'))
-for n,s in [('kulupgo-ikon-512.png',512),('kulupgo-ikon-180.png',180),('kulupgo-ikon-64.png',64)]:
-    icon.resize((s,s),Image.LANCZOS).save(os.path.join(OUT,n),optimize=True)
+# uygulama ikonları: lacivert zemin + lime GO (panodaki ikonla aynı oran: GO genişliği ikonun %80'i)
+GOm=go_koyu  # lime GO, şeffaf zemin
+def icon(S,full=False,frac=0.80):
+    big=4*S;base=Image.new('RGBA',(big,big),(0,0,0,0));dr=ImageDraw.Draw(base)
+    if full:dr.rectangle([0,0,big,big],fill=tuple(NAVY.astype(int))+(255,))
+    else:dr.rounded_rectangle([0,0,big-1,big-1],radius=round(big*0.25),fill=tuple(NAVY.astype(int))+(255,))
+    base=base.resize((S,S),Image.LANCZOS)
+    w=round(S*frac);g=GOm.resize((w,round(GOm.height*w/GOm.width)),Image.LANCZOS)
+    base.alpha_composite(g,((S-w)//2,(S-g.height)//2));return base
+for n in ['kulupgo-ikon-512.png','kulupgo-ikon-180.png','kulupgo-ikon-64.png']:
+    if os.path.exists(os.path.join(OUT,n)):os.remove(os.path.join(OUT,n))
+for S in (512,192,64,32):icon(S).save(os.path.join(OUT,f'kulupgo-ikon-{S}.png'),optimize=True)
+icon(180,True,0.74).convert('RGB').save(os.path.join(OUT,'kulupgo-ikon-tam-180.png'),optimize=True)   # iOS köşeleri kendisi yuvarlar
+icon(512,True,0.62).convert('RGB').save(os.path.join(OUT,'kulupgo-ikon-maskable-512.png'),optimize=True)  # Android güvenli alan
 # paylaşım görseli: panodaki lacivert alan 1200x630
 og=Image.new('RGB',(1200,630),tuple(NAVY.astype(int)));lg=koyu.copy();lg=lg.resize((760,round(lg.height*760/lg.width)),Image.LANCZOS)
 og.paste(lg,((1200-lg.width)//2,(630-lg.height)//2),lg);og.save(os.path.join(ROOT,'og.png'),optimize=True)
-icon.resize((180,180),Image.LANCZOS).save(os.path.join(ROOT,'apple-touch-icon.png'),optimize=True)
+icon(180,True,0.74).convert('RGB').save(os.path.join(ROOT,'apple-touch-icon.png'),optimize=True)
+icon(64).save(os.path.join(ROOT,'favicon.png'),optimize=True)
 print('ok split',split+x0,'Fk',Fk.round(),'Fg',Fg.round(),[ (f,os.path.getsize(os.path.join(OUT,f))) for f in sorted(os.listdir(OUT))])
