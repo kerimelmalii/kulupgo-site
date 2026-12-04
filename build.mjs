@@ -21,7 +21,7 @@ fs.writeFileSync(`${out}/${cn}`,c.code);
 html=html.replace(/<!--js-->[\s\S]*?<!--\/js-->/,`<script src="${jn}" defer></script>`)
          .replace(/<!--css-->[\s\S]*?<!--\/css-->/,`<link rel="stylesheet" href="${cn}">`);
 fs.writeFileSync(`${out}/index.html`,html);
-for(const d of ['fonts','.well-known','ornek','img/marka']) fs.cpSync(d,`${out}/${d}`,{recursive:true});
+for(const d of ['fonts','.well-known','ornek','img/marka','img/eposta']) fs.cpSync(d,`${out}/${d}`,{recursive:true});
 for(const f of ['config.js','favicon.png','apple-touch-icon.png','og.png','robots.txt','sitemap.xml','404.html','CNAME','.nojekyll'])
   if(fs.existsSync(f)) fs.copyFileSync(f,`${out}/${f}`);
 console.log('ok',jn,j.code.length,'B',cn,c.code.length,'B');

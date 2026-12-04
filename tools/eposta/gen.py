@@ -1,54 +1,82 @@
-"""KulüpGO kimlik doğrulama e-postaları (Supabase Auth şablonları). Çalıştır: python3 gen.py
-Çıktı: sablonlar/*.html (Supabase > Authentication > Emails > Templates'e yapıştırılır) ve konular.txt"""
+"""KulüpGO kimlik doğrulama e-postaları (Supabase Auth şablonları), sürüm 2.
+Çalıştır: python3 gen.py  → sablonlar/*.html (Supabase > Authentication > Emails > Templates) ve konular.txt
+Görseller kulupgo.com'dan yüklenir: img/marka (logo) ve img/eposta (çizimler, cizim.py üretir)."""
 import os
-LOGO='https://kulupgo.com/img/marka/kulupgo-logo-acik-zemin.png'
+SITE='https://kulupgo.com'
+LOGO_D=f'{SITE}/img/marka/kulupgo-logo-koyu-zemin.png'
 F="'Manrope','Segoe UI',Helvetica,Arial,sans-serif"
-def mail(pre,kicker,title,body,btn=None,url=None,code=None,note=''):
-    b=''
-    if btn:b=f'''<tr><td style="padding:8px 0 4px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#101D34" style="border-radius:12px"><a href="{url}" target="_blank" style="display:inline-block;padding:15px 26px;font-family:{F};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:12px">{btn} &rarr;</a></td></tr></table></td></tr>
-<tr><td style="padding:18px 0 0;font-family:{F};font-size:13px;line-height:1.5;color:#62626A">Düğme çalışmazsa bu bağlantıyı tarayıcına yapıştır:<br><a href="{url}" style="color:#101D34;word-break:break-all">{url}</a></td></tr>'''
-    if code:b=f'''<tr><td style="padding:6px 0 4px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#ffffff;border:1px solid #E5E5EA;border-radius:14px;padding:14px 22px;font-family:{F};font-size:30px;font-weight:800;letter-spacing:.18em;color:#101D34">{code}</td></tr></table></td></tr>'''
+NAVY,LIME,CREAM,BOX,INK,TXT,MUTED,LINE='#101D34','#C5F438','#F6F2E7','#F5F5F7','#111114','#3D3D45','#62626A','#E5E5EA'
+def button(label,url):
+    # Outlook için VML, diğerleri için tablo düğmesi
+    return f'''<tr><td style="padding:6px 0 0">
+<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{url}" style="height:52px;v-text-anchor:middle;width:280px;" arcsize="23%" stroke="f" fillcolor="{NAVY}"><w:anchorlock/><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">{label}</center></v:roundrect><![endif]-->
+<!--[if !mso]><!--><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{NAVY}" style="border-radius:12px"><a href="{url}" target="_blank" style="display:inline-block;padding:16px 28px;font-family:{F};font-size:16px;font-weight:700;line-height:20px;color:#ffffff;text-decoration:none;border-radius:12px">{label}&nbsp;&nbsp;&rarr;</a></td></tr></table><!--<![endif]-->
+</td></tr>
+<tr><td style="padding:20px 0 0;font-family:{F};font-size:12.5px;line-height:1.55;color:{MUTED}">Düğme açılmazsa bu bağlantıyı tarayıcına yapıştır:<br><a href="{url}" style="color:{NAVY};word-break:break-all">{url}</a></td></tr>'''
+def code_box(code):
+    return f'''<tr><td style="padding:4px 0 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:{BOX};border-radius:16px;padding:18px 26px;font-family:{F};font-size:34px;font-weight:800;letter-spacing:.22em;color:{NAVY}">{code}</td></tr></table></td></tr>'''
+def steps(items):
+    rows=''.join(f'''<tr><td width="34" valign="top" style="padding:0 0 12px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="26" height="26" align="center" bgcolor="{NAVY}" style="border-radius:13px;font-family:{F};font-size:12px;font-weight:800;color:{LIME}">{i}</td></tr></table></td><td valign="top" style="padding:3px 0 12px;font-family:{F};font-size:14.5px;line-height:1.5;color:{TXT}"><b style="color:{INK}">{t}</b> {d}</td></tr>''' for i,(t,d) in enumerate(items,1))
+    return f'''<tr><td style="padding:26px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BOX};border-radius:20px"><tr><td style="padding:20px 20px 8px"><div style="font-family:{F};font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:{MUTED};padding:0 0 12px">Sonra ne olacak</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{rows}</table></td></tr></table></td></tr>'''
+def mail(pre,kicker,img,title,body,action='',extra='',note=''):
     return f'''<!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>{title}</title></head>
-<body style="margin:0;padding:0;background:#ffffff;-webkit-text-size-adjust:100%">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">{pre}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">
-<tr><td style="padding:0 6px 26px"><a href="https://kulupgo.com" target="_blank"><img src="{LOGO}" width="136" height="33" alt="KulüpGO" style="display:block;border:0;width:136px;height:auto"></a></td></tr>
-<tr><td style="background:#F5F5F7;border-radius:28px;padding:34px 30px 30px">
+<html lang="tr" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>{title}</title>
+<style>@media (max-width:620px){{.px{{padding-left:22px!important;padding-right:22px!important}}.h1{{font-size:24px!important}}.hero{{height:auto!important}}}}</style></head>
+<body style="margin:0;padding:0;background:{BOX};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">{pre}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{BOX}" style="background:{BOX}"><tr><td align="center" style="padding:28px 12px 36px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px">
+<tr><td style="border-radius:28px;overflow:hidden;background:#ffffff">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-<tr><td style="font-family:{F};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#62626A;padding:0 0 10px">{kicker}</td></tr>
-<tr><td style="font-family:{F};font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.03em;color:#111114;padding:0 0 14px">{title}</td></tr>
-<tr><td style="font-family:{F};font-size:16px;line-height:1.6;color:#3D3D45;padding:0 0 22px">{body}</td></tr>
-{b}
+<tr><td bgcolor="{NAVY}" class="px" style="background:{NAVY};border-radius:28px 28px 0 0;padding:24px 32px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle"><a href="{SITE}" target="_blank"><img src="{LOGO_D}" width="128" alt="KulüpGO" style="display:block;border:0;width:128px;height:auto"></a></td>
+<td valign="middle" align="right" style="font-family:{F};font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:{LIME}">{kicker}</td>
+</tr></table></td></tr>
+<tr><td bgcolor="{CREAM}" style="background:{CREAM};line-height:0;font-size:0"><img class="hero" src="{SITE}/img/eposta/{img}.png" width="560" alt="" style="display:block;border:0;width:100%;max-width:560px;height:auto"></td></tr>
+<tr><td class="px" style="padding:34px 32px 34px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td class="h1" style="font-family:{F};font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.03em;color:{INK};padding:0 0 14px">{title}</td></tr>
+<tr><td style="font-family:{F};font-size:16px;line-height:1.65;color:{TXT};padding:0 0 22px">{body}</td></tr>
+{action}{extra}
+{f'<tr><td style="padding:24px 0 0;font-family:{F};font-size:13.5px;line-height:1.55;color:{MUTED};border-top:0">{note}</td></tr>' if note else ''}
 </table></td></tr>
-{f'<tr><td style="padding:18px 8px 0;font-family:{F};font-size:13.5px;line-height:1.55;color:#62626A">{note}</td></tr>' if note else ''}
-<tr><td style="padding:26px 8px 0;border-top:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #E5E5EA;padding:18px 0 0;font-family:{F};font-size:12px;line-height:1.6;color:#62626A">
-KulüpGO · Futbol kulüpleri için yönetim yazılımı<br>
-KulüpGO bir <a href="https://www.vitrinweb.com.tr" style="color:#62626A">Vitrinweb</a> hizmetidir. M-E Yapı Dekorasyon Maden İnşaat San. ve Tic. A.Ş. · Nilüfer / Bursa<br>
-<a href="https://kulupgo.com" style="color:#101D34;font-weight:700;text-decoration:none">kulupgo.com</a> &nbsp;·&nbsp; <a href="mailto:info@kulupgo.com" style="color:#101D34;font-weight:700;text-decoration:none">info@kulupgo.com</a>
-</td></tr></table></td></tr>
+</table></td></tr>
+<tr><td class="px" style="padding:22px 32px 0;font-family:{F};font-size:12px;line-height:1.7;color:{MUTED}">
+<b style="color:{INK}">KulüpGO</b> · Futbol kulüpleri için yönetim yazılımı<br>
+Bu e-postayı KulüpGO hesabınla ilgili bir işlem yapıldığı için aldın. Sorun olursa bu e-postayı yanıtlama; <a href="mailto:info@kulupgo.com" style="color:{NAVY};font-weight:700;text-decoration:none">info@kulupgo.com</a> adresine yaz.<br>
+KulüpGO bir <a href="https://www.vitrinweb.com.tr" style="color:{MUTED}">Vitrinweb</a> hizmetidir · M-E Yapı Dekorasyon Maden İnşaat San. ve Tic. A.Ş. · Nilüfer / Bursa<br>
+<a href="{SITE}" style="color:{NAVY};font-weight:700;text-decoration:none">kulupgo.com</a> &nbsp;·&nbsp; <a href="https://app.kulupgo.com" style="color:{NAVY};font-weight:700;text-decoration:none">app.kulupgo.com</a> &nbsp;·&nbsp; <a href="{SITE}/#gizlilik" style="color:{MUTED}">Gizlilik</a>
+</td></tr>
 </table></td></tr></table></body></html>'''
 hi='Merhaba{{ if .Data.full_name }} {{ .Data.full_name }}{{ end }},'
 ign='Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin, hesabında bir değişiklik olmaz.'
+U='{{ .ConfirmationURL }}'
 T={
-'confirmation':('KulüpGO hesabını doğrula','Hesabını doğrula, kulübün seni bekliyor.','Hoş geldin','E-postanı doğrula',
-  f'{hi}<br>KulüpGO’ya kaydolduğun için teşekkürler. Hesabını açmak için e-posta adresini doğrula. Doğruladıktan sonra kulübünü kurmaya hemen başlayabilirsin; 30 gün ücretsiz.','Hesabımı doğrula','{{ .ConfirmationURL }}',None,ign),
-'invite':('KulüpGO’ya davet edildin','Kulübün seni KulüpGO’ya davet etti.','Davet','Kulübüne katıl',
-  'Merhaba,<br>Kulübün seni KulüpGO’ya davet etti. Daveti kabul edip şifreni belirlediğinde idman, maç ve aidat bilgilerini tek yerden görebileceksin.','Daveti kabul et','{{ .ConfirmationURL }}',None,'Bu daveti beklemiyorsan e-postayı yok sayabilirsin.'),
-'magic_link':('KulüpGO giriş bağlantın','Tek dokunuşla giriş yap.','Giriş','Giriş bağlantın hazır',
-  f'{hi}<br>KulüpGO’ya giriş yapmak için aşağıdaki düğmeye bas. Bağlantı kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.','Giriş yap','{{ .ConfirmationURL }}',None,ign),
-'email_change':('Yeni e-posta adresini doğrula','E-posta adresi değişikliğini onayla.','Hesap','Yeni e-posta adresini doğrula',
-  f'{hi}<br>KulüpGO hesabının e-posta adresini <b style="color:#111114">{{{{ .Email }}}}</b> adresinden <b style="color:#111114">{{{{ .NewEmail }}}}</b> adresine değiştirmek istedin. Onaylamak için aşağıdaki düğmeye bas.','Değişikliği onayla','{{ .ConfirmationURL }}',None,'Bu değişikliği sen istemediysen hemen şifreni değiştir ve <a href="mailto:info@kulupgo.com" style="color:#101D34">info@kulupgo.com</a> adresine yaz.'),
-'recovery':('KulüpGO şifreni yenile','Şifre yenileme isteğin.','Şifre','Şifreni yenile',
-  f'{hi}<br>KulüpGO hesabın için şifre yenileme isteği aldık. Yeni şifreni belirlemek için aşağıdaki düğmeye bas. Bağlantı kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.','Yeni şifre belirle','{{ .ConfirmationURL }}',None,ign+' Şifren değişmez.'),
-'reauthentication':('KulüpGO doğrulama kodun','Doğrulama kodun.','Güvenlik','Doğrulama kodun',
-  f'{hi}<br>İşlemi tamamlamak için bu kodu uygulamaya gir. Kodu kimseyle paylaşma; KulüpGO ekibi senden asla kod istemez.',None,None,'{{ .Token }}',ign),
+'confirmation':('KulüpGO hesabını doğrula','Bir adım kaldı: e-postanı doğrula, kulübün hazır olsun.','Hesap doğrulama','dogrula','Kulübün seni bekliyor',
+  f'{hi}<br>KulüpGO’ya hoş geldin. {{{{ if .Data.club_name }}}}<b style="color:{INK}">{{{{ .Data.club_name }}}}</b> için hesabını{{{{ else }}}}Hesabını{{{{ end }}}} açmak üzere tek adım kaldı: e-posta adresini doğrula.',
+  button('Hesabımı doğrula',U),
+  steps([('30 gün ücretsiz deneme','doğruladığın anda başlar, kart bilgisi istemez.'),('Kulübünü kur:','takımlarını ve oyuncularını ekle.'),('Ekibini davet et:','antrenörler, sporcular ve veliler kendi ekranlarını görür.')]),ign),
+'invite':('KulüpGO’ya davet edildin','Kulübün seni KulüpGO’ya davet etti.','Davet','davet','Kadroya katıl',
+  'Merhaba,<br>Kulübün seni KulüpGO’ya davet etti. Daveti kabul edip şifreni belirlediğinde idman programını, maçları ve sana açılan bilgileri tek yerden görebileceksin.',
+  button('Daveti kabul et',U),'','Bu daveti beklemiyorsan e-postayı yok sayabilirsin.'),
+'magic_link':('KulüpGO giriş bağlantın','Tek dokunuşla giriş yap.','Giriş','giris','Giriş bağlantın hazır',
+  f'{hi}<br>KulüpGO’ya giriş yapmak için aşağıdaki düğmeye bas. Bağlantı kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.',
+  button('Giriş yap',U),'',ign),
+'email_change':('Yeni e-posta adresini doğrula','E-posta adresi değişikliğini onayla.','Hesap','giris','Yeni adresini doğrula',
+  f'{hi}<br>KulüpGO hesabının e-posta adresini <b style="color:{INK}">{{{{ .Email }}}}</b> adresinden <b style="color:{INK}">{{{{ .NewEmail }}}}</b> adresine değiştirmek istedin. Onaylamak için aşağıdaki düğmeye bas.',
+  button('Değişikliği onayla',U),'',f'Bu değişikliği sen istemediysen hemen şifreni değiştir ve <a href="mailto:info@kulupgo.com" style="color:{NAVY}">info@kulupgo.com</a> adresine yaz.'),
+'recovery':('KulüpGO şifreni yenile','Şifre yenileme isteğin: yeni şifreni belirle.','Şifre yenileme','sifre','Yeni şifreni belirle',
+  f'{hi}<br>KulüpGO hesabın için şifre yenileme isteği aldık. Aşağıdaki düğmeye basınca uygulama açılır ve yeni şifreni yazarsın. Bağlantı kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.',
+  button('Yeni şifre belirle',U),'',ign+' Şifren değişmez.'),
+'reauthentication':('KulüpGO doğrulama kodun','Doğrulama kodun: {{ .Token }}','Güvenlik','kod','Doğrulama kodun',
+  f'{hi}<br>İşlemi tamamlamak için bu kodu uygulamaya gir. Kodu kimseyle paylaşma; KulüpGO ekibi senden asla kod istemez.',
+  code_box('{{ .Token }}'),'',ign),
 }
-os.makedirs('sablonlar',exist_ok=True);subj=[]
 NAMES={'confirmation':'Confirm signup','invite':'Invite user','magic_link':'Magic link','email_change':'Change email address','recovery':'Reset password','reauthentication':'Reauthentication'}
-for k,(s,pre,kick,title,body,btn,url,code,note) in T.items():
-    open(f'sablonlar/{k}.html','w',encoding='utf-8').write(mail(pre,kick,title,body,btn,url,code,note))
+D=os.path.dirname(os.path.abspath(__file__));os.makedirs(os.path.join(D,'sablonlar'),exist_ok=True);subj=[]
+for k,(s,pre,kick,img,title,body,action,extra,note) in T.items():
+    open(os.path.join(D,'sablonlar',k+'.html'),'w',encoding='utf-8').write(mail(pre,kick,img,title,body,action,extra,note))
     subj.append(f'{NAMES[k]:22} → Konu: {s}   (dosya: sablonlar/{k}.html)')
-open('konular.txt','w',encoding='utf-8').write('Supabase > Authentication > Emails > Templates\n\n'+'\n'.join(subj)+'\n')
+open(os.path.join(D,'konular.txt'),'w',encoding='utf-8').write('Supabase > Authentication > Emails > Templates\n\n'+'\n'.join(subj)+'\n')
 print('\n'.join(subj))
