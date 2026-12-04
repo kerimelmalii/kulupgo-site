@@ -50,7 +50,7 @@ function reportCard(){
   var rows=[['Teknik',8],['Taktik',7],['Fiziksel',8],['Mental',9],['Takım oyunu',9]],s='';
   rows.forEach(function(r){s+='<div style="display:grid;grid-template-columns:110px 1fr 30px;gap:10px;align-items:center;font-size:.9rem;font-weight:600"><span>'+r[0]+'</span><div class="bar"><i style="width:'+r[1]*10+'%"></i></div><b style="font-family:var(--f-display)">'+r[1]+'</b></div>';});
   return '<div class="card" style="gap:16px;box-shadow:var(--sh)"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><span class="tag y">Dönem karnesi · Örnek</span><h3 style="margin-top:10px">Ali Y. · U14</h3></div><div class="bigscore" style="font-size:3.4rem">8.2</div></div>'+s+
-  '<div style="border-top:1px solid var(--rule);padding-top:14px;font-size:.95rem;color:var(--ink)"><b>Güçlü yön:</b> Takım arkadaşlarını oyuna katıyor.<br><b>Gelişim alanı:</b> Zayıf ayakla pas.<br><b>Veliye mesaj:</b> [Antrenörün yazdığı kısa mesaj burada görünür.]</div>'+
+  '<div style="border-top:1px solid var(--rule);padding-top:14px;font-size:.95rem;color:var(--ink)"><b>Güçlü yön:</b> Takım arkadaşlarını oyuna katıyor.<br><b>Gelişim alanı:</b> Zayıf ayakla pas.<br><b>Veliye mesaj:</b> Bu dönem pas kalitesinde büyük ilerleme var, aynen devam!</div>'+
   '<div class="muted" style="font-size:.84rem;display:flex;gap:8px;align-items:center"><span class="lock">'+I('lock',2)+'İç not</span> veli tarafından görülmez.</div></div>';
 }
 function squad(){
@@ -74,7 +74,7 @@ function clubSite(){
   return '<div class="sitemock"><div class="browser-bar"><i></i><i></i><i></i><span>ornek.kulupgo.com</span></div>'+
   '<div style="background:#0F3D2E;color:#fff;padding:18px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div style="width:44px;height:44px;border:2px dashed #9FC0AD;display:grid;place-items:center;font-size:.6rem;text-align:center;line-height:1.1">LOGO<br>YERİ</div><b style="font-family:var(--f-display);font-size:1.2rem;color:#fff">Örnek Spor Kulübü</b><span style="margin-left:auto;font-size:.82rem;display:flex;gap:16px"><span>Fikstür</span><span>Sonuçlar</span><span>Kadro</span></span></div>'+
   '<div style="padding:20px 22px;display:grid;gap:14px;background:var(--paper)">'+
-  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pbox"><small>Sıradaki maç · Örnek</small><b>Örnek SK – [Rakip]</b><div class="muted" style="font-size:.78rem">Cumartesi 11:00</div></div><div class="pbox"><small>Son sonuç · Örnek</small><b>[Rakip] 1 – 3 Örnek SK</b></div></div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="pbox"><small>Sıradaki maç · Örnek</small><b>Örnek SK – Yıldız Gençlik</b><div class="muted" style="font-size:.78rem">Cumartesi 11:00</div></div><div class="pbox"><small>Son sonuç · Örnek</small><b>Yıldız Gençlik 1 – 3 Örnek SK</b></div></div>'+
   '<table class="mt"><thead><tr><th>Kadro</th><th>Mevki</th><th>No</th></tr></thead><tbody><tr><td>Oyuncu adı yalnızca veli izin verdiyse görünür</td><td>—</td><td>—</td></tr></tbody></table></div></div>';
 }
 window.MK={browser:browser,admin:admin,coach:coach,parent:parent,reportCard:reportCard,squad:squad,stockTable:stockTable,moneyBars:moneyBars,clubSite:clubSite};

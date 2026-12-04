@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#101D34">
@@ -28,9 +28,11 @@
 <body>
 <div id="shell"></div>
 <noscript>Bu site JavaScript gerektirir.</noscript>
+<script src="config.js"></script>
 <!--js-->
 <script src="js/art.js"></script>
 <script src="js/data.js"></script>
+<script src="js/legal.js"></script>
 <script src="js/mock.js"></script>
 <script src="js/pages1.js"></script>
 <script src="js/pages2.js"></script>

@@ -52,25 +52,25 @@ SECURITY:[
  {icon:'users',t:'Rol ve takım bazlı erişim',d:'Antrenör yalnızca atandığı takımları, sporcu yalnızca kendini, veli yalnızca kendi çocuğunu görür.'},
  {icon:'lock',t:'Puanlar ve iç notlar gizli',d:'İdman ve maç puanları ile karne iç notu sporcuya ve veliye hiçbir ekranda gösterilmez. Maaş ve aidat yalnızca yöneticiye açıktır.'},
  {icon:'check',t:'Onay ve geri al',d:'Silme gibi kritik işlemler onay ister. İşlemden sonra 7 saniye boyunca “Geri al” seçeneği çıkar.'},
- {icon:'mail',t:'Davetle antrenör',d:'Antrenör eklendiğinde ona davet e-postası gider ve yalnızca atandığı takımları görür.'}
+ {icon:'mail',t:'Davetle katılım',d:'Antrenör, sporcu ve veli yalnızca yöneticinin davet ettiği e-postayla kulübe bağlanır ve yalnızca kendi rolünün bilgisini görür.'}
 ],
 FAQ:[
  {g:'Genel',q:'KulüpGO kimler için?',a:'Futbol kulüpleri, futbol okulları ve alt yapı çalıştıran dernekler için. Oyuncu kaydından idmana, maçtan aidata kadar günlük işleri tek yerde toplar.'},
  {g:'Genel',q:'Kimler giriş yapabilir?',a:'Dört rol var: yönetici, antrenör, sporcu ve veli. Giriş e-posta ve şifreyle yapılır, her rolün ekranı kendi işine göre değişir.'},
- {g:'Genel',q:'Kulübe kişileri nasıl eklerim?',a:'Yönetici takımları açar, oyuncuları tek tek ya da toplu ekler. Antrenör eklendiğinde ona davet e-postası gider ve atandığı takımları görür.'},
+ {g:'Genel',q:'Kulübe kişileri nasıl eklerim?',a:'Yönetici takımları açar, oyuncuları tek tek ya da toplu ekler. Antrenör, sporcu ve veliyi Kullanıcılar sayfasından e-postasıyla davet edersin; kişi app.kulupgo.com’da o e-postayla hesap açınca kulübüne kendiliğinden bağlanır.'},
  {g:'Genel',q:'Oyuncu numarası nedir?',a:'Her oyuncuya kulübe özel 4 haneli bir numara verilir (örneğin 0012). Oyuncuyu isimle ya da bu numarayla arayabilirsin.'},
  {g:'Genel',q:'Telefonda çalışır mı?',a:'Evet. Tek uygulama hem web hem mobilde çalışır. Geniş tablolar telefonda kart görünümüne döner, telefonun geri tuşu önce açık pencereyi, sonra formu, sonra ekranı kapatır.'},
  {g:'Genel',q:'Yanlışlıkla bir şeyi silersem?',a:'Silme gibi kritik işlemler önce onay ister. İşlemden sonra 7 saniye boyunca “Geri al” seçeneği çıkar.'},
  {g:'Fiyat',q:'Deneme süresi var mı?',a:'Evet. Yeni kulüpler 30 gün ücretsiz deneme ile başlar.'},
- {g:'Fiyat',q:'Ödeme nasıl yapılır?',a:'Abonelik aylık ödenir. KulüpGO tek paket: ayda 1.500 TL. Web sitesi ek hizmeti ayda 500 TL.'},
+ {g:'Fiyat',q:'Ödeme nasıl yapılır?',a:'Abonelik aylık ve peşin ödenir. KulüpGO tek paket: ayda 1.500 TL + KDV. Web sitesi ek hizmeti ayda 500 TL + KDV. Deneme bitince uygulamadan abonelik talebi gönderirsin; fatura ve ödeme bilgisini e-postayla iletiriz. Otomatik tahsilat yapılmaz.'},
  {g:'Fiyat',q:'Takım ve oyuncu sınırı var mı?',a:'Hayır. Tek pakette takım, oyuncu ve personel sayısı sınırsızdır. Tüm özellikler pakete dahildir.'},
- {g:'Fiyat',q:'Bir hesapla kaç kulüp açabilirim?',a:'Bir hesap en fazla 3 kulüp açabilir.'},
- {g:'Fiyat',q:'Aboneliğimi iptal edersem verilerim ne olur?',a:'Kulüp salt okunur hale gelir. Verin silinmez, ama yeni kayıt girilemez.'},
+ {g:'Fiyat',q:'Deneme bitince ne olur?',a:'Otomatik ücret alınmaz. Kulüp hesabın salt okunur olur: verilerini görür ve indirebilirsin. Aboneliği başlattığında kaldığın yerden devam edersin.'},
+ {g:'Fiyat',q:'Aboneliğimi iptal edersem verilerim ne olur?',a:'Kulüp salt okunur hale gelir; verilerini görebilir ve indirebilirsin, yeni kayıt girilemez. 180 gün içinde abonelik yeniden başlatılmazsa, e-postayla haber verdikten 30 gün sonra veriler kalıcı olarak silinebilir.'},
  {g:'Güvenlik',q:'Veli başka çocukların bilgisini görebilir mi?',a:'Hayır. Veli yalnızca kendi çocuğunun oyuncu kartını, takvimini, ölçümlerini ve paylaşılan karnelerini görür. Bu kural uygulamada değil, veritabanında uygulanır.'},
- {g:'Güvenlik',q:'Sporcu ve veli antrenör puanlarını görür mü?',a:'Hayır. İdman ve maç sonrası puanlar ile karne iç notu sporcuya ve veliye hiçbir yerde gösterilmez. İdman puanını yalnızca antrenör ve yönetici görür.'},
+ {g:'Güvenlik',q:'Sporcu ve veli antrenör puanlarını görür mü?',a:'Antrenörün oyunculara yazdığı notlar, rakip analizi, maç raporu ve karnenin iç notu sporcuya ve veliye hiçbir yerde gösterilmez. Sporcu kendi puanlarını görür; veli puanları görmez. Bu bilgiler sporcu ve veli hesaplarına hiç gönderilmez.'},
  {g:'Güvenlik',q:'Karneyi veli ne zaman görür?',a:'Antrenör “veliyle paylaş” dediğinde. O zamana kadar karne velinin ekranında görünmez.'},
  {g:'Güvenlik',q:'Kulüp web sitesinde oyuncu adı görünüyor mu?',a:'Yalnızca velisi izin verdiyse görünür.'},
- {g:'Web sitesi',q:'Kulüp web sitesi ücretli mi?',a:'Evet, ek hizmettir: ayda 500 TL. Paketin üstüne eklenir. Site, kulübün adresinde (örneğin altinsehirsk.kulupgo.com) yayınlanır. İleride kulübün kendi alan adı da bağlanabilecek.'},
+ {g:'Web sitesi',q:'Kulüp web sitesi ücretli mi?',a:'Evet, ek hizmettir: ayda 500 TL + KDV. Paketin üstüne eklenir. Site, kulübün adresinde (örneğin altinsehirsk.kulupgo.com) yayınlanır. İleride kulübün kendi alan adı da bağlanabilecek.'},
  {g:'Web sitesi',q:'Sitede neler gösterilir?',a:'Kulüp adı, rengi ve logosu, fikstür ve sonuçlar, kadro. Panele girdiğin fikstür ve skorlar siteye otomatik yansır.'}
 ],
 POSTS:[
@@ -131,33 +131,5 @@ POSTS:[
    {h:'Hareketleri sakla',p:['Giriş ve çıkış kayıtları, stok sayımı sırasında “eksik nereye gitti?” sorusunun cevabıdır.']},
    {h:'Fazla çıkış yapma',p:['KulüpGO’da depodaki miktardan fazla çıkış yapılamaz. Böylece stok eksiye düşmez, sayım sırasında şaşırmazsın.']}
   ]}
-],
-LEGAL:{
- gizlilik:{t:'Gizlilik Politikası',intro:'Bu metin taslaktır. Yayına almadan önce şirket bilgileri doldurulmalı ve bir hukukçu tarafından gözden geçirilmelidir.',
-  s:[['Biz kimiz','[ŞİRKET UNVANI], [ADRES], [VERGİ DAİRESİ / NO] bilgileriyle faaliyet gösteren KulüpGO hizmetinin sahibidir.'],
-   ['Hangi verileri topluyoruz','Hesap oluştururken ad, e-posta ve kulüp bilgilerini; kulüp kullanımı sırasında kulübün girdiği oyuncu, antrenör, veli, idman, maç ve ödeme kayıtlarını işleriz.'],
-   ['Kulüp verisi kimin','Kulübün girdiği oyuncu ve veli verileri bakımından kulüp veri sorumlusudur. KulüpGO bu verileri kulübün talimatıyla işleyen taraftır.'],
-   ['Güvenlik','Verilere rol ve takım bazlı erişim ile kulüp izolasyonu uygulanır. Ayrıntılar için Güvenlik sayfasına bakın.'],
-   ['Saklama ve silme','[SAKLAMA SÜRELERİ BURAYA YAZILACAK]. Abonelik iptalinde kulüp salt okunur hale gelir ve veri silinmez.'],
-   ['İletişim','[E-POSTA ADRESİ]']]},
- kvkk:{t:'KVKK Aydınlatma Metni',intro:'Bu metin taslaktır. 6698 sayılı Kanun kapsamındaki yükümlülükler için bir hukukçudan destek alınmalıdır.',
-  s:[['Veri sorumlusu','[ŞİRKET UNVANI / ADRES / İLETİŞİM]'],
-   ['İşlenen veriler','Kimlik, iletişim, ödeme, görsel ve kulüp faaliyetine ilişkin veriler. Çocuklara ait veriler veli veya kulüp yetkilisi aracılığıyla işlenir.'],
-   ['İşleme amaçları','Hizmetin sunulması, abonelik ve ödeme süreçlerinin yürütülmesi, güvenliğin sağlanması, yasal yükümlülüklerin yerine getirilmesi.'],
-   ['Hukuki sebepler','[HUKUKİ SEBEPLER HUKUKÇU TARAFINDAN BELİRLENECEK]'],
-   ['Aktarım','[VERİ AKTARIMI VE ALTYAPI SAĞLAYICILARI YAZILACAK]'],
-   ['Haklarınız','Kanunun 11. maddesi kapsamındaki haklarınızı [E-POSTA ADRESİ] üzerinden kullanabilirsiniz.']]},
- 'mesafeli-satis':{t:'Mesafeli Satış Sözleşmesi',intro:'Bu metin taslaktır. Ödeme altyapısının onayı için gerekli olan sözleşme metni hukukçu tarafından hazırlanmalıdır.',
-  s:[['Taraflar','Satıcı: [ŞİRKET UNVANI / ADRES / VERGİ NO]. Alıcı: abonelik kaydını oluşturan kulüp yetkilisi.'],
-   ['Hizmet','KulüpGO kulüp yönetim yazılımı aboneliği. Tek paket ve kulüp web sitesi ek hizmeti.'],
-   ['Bedel ve ödeme','Paket ve ek hizmet bedelleri Fiyatlar sayfasında gösterilir. Abonelik aylık olarak ödenir.'],
-   ['Deneme','Yeni kulüpler 30 günlük deneme ile başlar.'],
-   ['Cayma ve iptal','[CAYMA HAKKI VE İPTAL KOŞULLARI HUKUKÇU TARAFINDAN YAZILACAK]'],
-   ['Uyuşmazlık','[YETKİLİ MAHKEME / TÜKETİCİ HAKEM HEYETİ BİLGİSİ]']]},
- iade:{t:'İptal ve İade Koşulları',intro:'Bu metin taslaktır. Koşullar yayından önce netleştirilmelidir.',
-  s:[['İptal','Aboneliğini istediğin zaman iptal edebilirsin. İptal edilen abonelikte kulüp salt okunur hale gelir. Veri silinmez, yeni kayıt girilemez.'],
-   ['İade','[İADE KOŞULLARI BURAYA YAZILACAK]'],
-   ['Abonelik durumu','Abonelik durumu ödeme sonrasında sunucu tarafında güncellenir. Web sitesi ek hizmetinin eklenmesi ve kaldırılması [KOŞULLAR BURAYA YAZILACAK].'],
-   ['İletişim','[E-POSTA ADRESİ]']]}
-}
+]
 };

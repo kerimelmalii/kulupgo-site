@@ -1,35 +1,18 @@
-/* Sayfalar 2: referanslar, hakkımızda, blog, SSS, iletişim, demo, kayıt, giriş, hukuki */
+/* Sayfalar 2: hakkımızda, blog, SSS, iletişim, demo, kayıt, giriş, hukuki */
 (function(){
 var D=DATA,I=SK.icon,P=window.PAGES,pageHero=P._pageHero,secHead=P._secHead,ctaBand=P._ctaBand,postCard=P._postCard,fmt=P._fmt,arrow=P._arrow;
-
-/* ---------------- REFERANSLAR ---------------- */
-function quote(t){
-  return '<div class="quote"><span class="tag y">Taslak yer tutucu</span><blockquote>'+t+'</blockquote><div class="who"><span class="av">?</span><span>[Ad Soyad], [Görev], [Kulüp]</span></div></div>';
-}
-P['referanslar']={title:'Referanslar | KulüpGO',
-html:function(){
-  var h=pageHero({crumb:'Referanslar',eyebrow:'Referanslar',title:'Kulüpler ne diyor?',lead:'KulüpGO’yu ilk kulübümüz Altınşehir ile birlikte geliştiriyoruz. Bu sayfada kulüp yöneticilerinin, antrenörlerin ve velilerin gerçek yorumları yer alacak.',art:'cards'});
-  h+='<section class="sec"><div class="wrap">'+secHead('İlk kulüp','Altınşehir ile başladık.','Ürün, ilk müşterimiz Altınşehir’in günlük ihtiyaçlarıyla şekillendi.')+
-   '<div class="split"><div class="card" style="box-shadow:var(--sh)"><div class="logo-wall" style="grid-template-columns:1fr;width:140px"><div>[LOGO İZNİ BEKLENİYOR]</div></div><h3>Altınşehir Spor Kulübü</h3><ul class="ticks"><li>[Takım sayısı]</li><li>[Oyuncu sayısı]</li><li>[Kullanılan plan ve modüller]</li></ul></div>'+quote('[Kulüp yöneticisinden 2–3 cümle: KulüpGO’yu neden seçtiniz, ilk ayda ne değişti?]')+'</div></div></section>';
-  h+='<section class="sec paper"><div class="wrap">'+secHead('Rol rol yorumlar','Yönetici, antrenör ve velinin sesi.','Aşağıdaki kartlar tasarım içindir. Gerçek yorumlar, yorumu yapan kişinin onayıyla eklenecektir.')+
-   '<div class="row c3">'+[['Yönetici','[Yönetici yorumu: aidat ve ay sonu özetinde ne değişti?]'],['Antrenör','[Antrenör yorumu: yoklama ve maç kadrosu sürecinde ne değişti?]'],['Veli','[Veli yorumu: çocuğun bilgisine ulaşmak nasıl bir fark yarattı?]']].map(function(x){return '<div><span class="tag g" style="margin-bottom:14px">'+x[0]+'</span>'+quote(x[1])+'</div>';}).join('')+'</div></div></section>';
-  h+='<section class="sec"><div class="wrap">'+secHead('Kulüpler','KulüpGO kullanan kulüpler.')+
-   '<div class="logo-wall"><div class="real">Altınşehir<br><small>(logo izni bekleniyor)</small></div><div>[Kulüp logosu]</div><div>[Kulüp logosu]</div><div>[Kulüp logosu]</div></div>'+
-   '<div class="notice" style="margin-top:28px"><b>Yayına almadan önce:</b> logo ve yorum paylaşımı için her kulüpten yazılı izin al. Yorum metinlerini kişinin onayladığı haliyle kullan.</div></div></section>';
-  return h+ctaBand('Sıradaki referans sen olabilirsin.');
-}};
 
 /* ---------------- HAKKIMIZDA ---------------- */
 P['hakkimizda']={title:'Hakkımızda | KulüpGO',
 html:function(){
-  var h=pageHero({crumb:'Hakkımızda',eyebrow:'Hakkımızda',title:'Futbol kulüpleri defter ve WhatsApp grubundan çıksın.',lead:'KulüpGO, futbol kulüplerinin günlük işlerini tek yerden yönetmesi için geliştirilen bir yazılım. Küçük kulüplerin büyük işlerini sade ve güvenli hale getiriyoruz.',art:'bib'});
-  h+='<section class="sec"><div class="wrap split"><div>'+secHead('Hikâye','Neden yapıyoruz?')+'<p class="lead">[KURUCU HİKÂYESİ: Fikir nasıl doğdu? Bir kulübün hangi sorunu görüldü? Kısa ve kişisel 2–3 paragraf buraya yazılacak.]</p></div><div class="board">'+SK.img('boot','','Krampon')+'</div></div></section>';
+  var h=pageHero({crumb:'Hakkımızda',eyebrow:'Hakkımızda',title:'Futbol kulüpleri defter ve WhatsApp grubundan çıksın.',lead:'KulüpGO, işletmelere dijital çözümler sunan Vitrinweb’in futbol kulüpleri için geliştirdiği yönetim yazılımıdır. Küçük kulüplerin büyük işlerini sade ve güvenli hale getiriyoruz.',art:'bib'});
+  h+='<section class="sec"><div class="wrap split"><div>'+secHead('Neden','Kulüplerin günlük işi dağınık.')+'<p class="lead">Aidat bir defterde, yoklama bir WhatsApp grubunda, maç kadrosu bir kâğıtta, malzeme ise kimsenin aklında değil. Bu dağınıklık yöneticinin, antrenörün ve velinin zamanını yiyor.</p><p class="lead" style="margin-top:16px">KulüpGO bu işleri tek yerde topluyor: her rol yalnızca kendi işini görüyor, bir kez girilen bilgi her yerde güncelleniyor. Yazılımı amatör kulüplerin ve futbol okullarının gerçek iş akışına göre tasarlıyoruz.</p></div><div class="board">'+SK.img('boot','','Krampon')+'</div></div></section>';
   h+='<section class="sec dark"><div class="wrap">'+secHead('İlkeler','Dört şeyden taviz vermiyoruz.')+
    '<div class="row c4">'+[['whistle','Saha önce','Antrenör sahadayken telefonuyla iki dokunuşta yoklama alabilmeli. Her tasarım kararı buradan geçer.'],['shield','Veli güveni','Çocuk verisi tutan hiçbir ekran, veliye “emin misiniz?” dedirtmemeli.'],['check','Sadelik','Bir kulüp, eğitim almadan ilk gün kullanabilmeli.'],['lock','Güvenlik','Yetki kuralları ekranda değil, veritabanında uygulanır.']].map(function(x){return '<div class="card"><div class="ico">'+I(x[0],2)+'</div><h4>'+x[1]+'</h4><p>'+x[2]+'</p></div>';}).join('')+'</div></div></section>';
-  h+='<section class="sec"><div class="wrap split"><div>'+secHead('Yol haritası','Neredeyiz, sırada ne var?','Şeffaf olmak istiyoruz. Hazır olanı da, yapılacak olanı da açıkça yazıyoruz.')+'</div>'+
-   '<div class="timeline">'+[['Hazır: uygulama prototipi (v5)','Dört rol, takvim, idman, maç, gelişim, mali işler ve malzeme ekranları.'],['Sırada: veritabanı ve güvenlik katmanı','Kulüp izolasyonu, satır düzeyinde güvenlik ve plan limitleri.'],['Sırada: davet e-postaları ve ödeme','Davet gönderen sunucu fonksiyonu, abonelik ödemesi ve ödeme sonrası plan güncellemesi.'],['Sırada: tanıtım sitesi ve kulüp web sitesi şablonu','Bu site ve kulüplerin herkese açık siteleri.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div></section>';
-  h+='<section class="sec paper"><div class="wrap">'+secHead('Ekip','KulüpGO’nun arkasındakiler.','[Ekip üyeleri, fotoğraflar ve kısa tanıtımlar eklenecek.]')+
-   '<div class="row c4">'+[1,2,3,4].map(function(){return '<div class="quote"><span class="av" style="width:72px;height:72px">?</span><b style="font-family:var(--f-display)">[Ad Soyad]</b><span class="muted">[Görev]</span></div>';}).join('')+'</div></div></section>';
+  h+='<section class="sec"><div class="wrap split"><div>'+secHead('Yol haritası','Neredeyiz, sırada ne var?','Hazır olanı da, yapılacak olanı da açıkça yazıyoruz.')+'</div>'+
+   '<div class="timeline">'+[['Hazır: kulüp yönetim uygulaması','Dört rol, takvim, idman, maç, gelişim, mali işler ve malzeme ekranları; app.kulupgo.com’da.'],['Hazır: güvenli hesap sistemi','E-posta doğrulamalı hesaplar, davetle katılım, kulüpler arası veri ayrımı ve veritabanı düzeyinde rol bazlı yetki.'],['Sırada: online ödeme','Aboneliğin uygulama içinden kartla ödenmesi.'],['Sırada: mobil uygulamalar ve kulüp web sitesi','App Store ve Google Play sürümleri ile kulüplerin herkese açık web siteleri.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div></section>';
+  h+='<section class="sec paper"><div class="wrap split" style="align-items:start"><div>'+secHead('Şirket bilgileri','KulüpGO bir Vitrinweb hizmetidir.','Vitrinweb, M-E Yapı Dekorasyon Maden İnşaat Sanayi ve Ticaret Anonim Şirketi tarafından işletmelere sunulan dijital çözümler markasıdır.')+'</div>'+
+   '<div class="card" style="box-shadow:var(--sh)"><dl class="co">'+CO_ROWS.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl></div></div></section>';
   return h+ctaBand('Birlikte yeni sezonu planlayalım.');
 }};
 
@@ -42,7 +25,7 @@ html:function(){
   h=pageHero({crumb:'Blog',eyebrow:'Blog',title:'Kulüp yönetimi üzerine kısa yazılar.',lead:'Aidat, yoklama, karne, çocuk verisi, maç günü ve malzeme. Her yazı bir kulüp yöneticisinin ya da antrenörün iş listesine bir madde ekler.',art:'clip'});
   h+='<section class="sec tight"><div class="wrap"><a class="card hoverable" href="#blog-'+f.slug+'" style="text-decoration:none;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden"><div class="post-art" style="aspect-ratio:auto;min-height:260px;border:0;border-right:1px solid var(--rule)">'+SK.postArt(f.art)+'</div><div style="padding:36px;display:flex;flex-direction:column;gap:14px;justify-content:center"><div class="meta"><span class="tag g">Öne çıkan</span><span class="tag y">'+f.cat+'</span><span>'+f.date+'</span></div><h2 style="font-size:2rem">'+f.title+'</h2><p>'+f.sum+'</p><span class="link" style="align-self:flex-start">Yazıyı oku</span></div></a></div></section>';
   h+='<section class="sec tight" style="padding-top:0"><div class="wrap"><div class="filter" id="blog-filter" role="group" aria-label="Kategori">'+cats.map(function(c,i){return '<button type="button" data-cat="'+c+'" aria-pressed="'+(i===0)+'">'+c+'</button>';}).join('')+'</div><div class="row c3" id="blog-grid" style="margin-top:32px">'+D.POSTS.map(postCard).join('')+'</div></div></section>';
-  h+='<section class="sec paper tight"><div class="wrap split"><div><h2 style="font-size:2rem">Yeni yazılardan haberin olsun.</h2><p class="lead" style="margin-top:12px">Ayda en fazla bir e-posta.</p></div><form class="form" id="news" style="grid-template-columns:1fr auto;align-items:end"><div class="field"><label for="n-mail">E-posta adresin</label><input id="n-mail" type="email" placeholder="ornek@kulup.com" required></div><button class="btn primary" type="submit">Abone ol</button><p id="news-msg" style="grid-column:1/-1"></p></form></div></section>';
+  h+='<section class="sec paper tight"><div class="wrap split"><div><h2 style="font-size:2rem">Yeni yazılardan haberin olsun.</h2><p class="lead" style="margin-top:12px">Ayda en fazla bir e-posta.</p></div><form class="form" id="news" novalidate style="grid-template-columns:1fr auto;align-items:end"><div class="field"><label for="n-mail">E-posta adresin</label><input id="n-mail" name="email" type="email" placeholder="ornek@kulup.com" maxlength="120" required autocomplete="email"></div><button class="btn primary" type="submit">Abone ol</button><label class="consent" style="grid-column:1/-1"><input type="checkbox" name="ok" required><span>Bülten ve yenilikler için ticari elektronik ileti almayı kabul ediyorum (<a class="link" href="#ticari-ileti">onay metni</a>). İstediğim an vazgeçebilirim.</span></label><div class="form-msg" style="grid-column:1/-1" aria-live="polite"></div></form></div></section>';
   return h+ctaBand();
 },
 init:function(root){
@@ -52,7 +35,7 @@ init:function(root){
     var c=b.getAttribute('data-cat');
     grid.innerHTML=D.POSTS.filter(function(p){return c==='Tümü'||p.cat===c;}).map(postCard).join('');
   });});
-  root.querySelector('#news').addEventListener('submit',function(e){e.preventDefault();root.querySelector('#news-msg').innerHTML='<span class="ok-msg" style="display:block">Teşekkürler. (Taslak: bülten kaydı henüz sunucuya bağlı değil.)</span>';});
+  bindLead(root,'#news',function(f){if(!f.elements.ok.checked)return 'Abone olmak için onay kutusunu işaretle.';return {kind:'newsletter',name:'Bülten abonesi',email:f.elements.email.value,message:'Bülten aboneliği · ticari ileti onayı verildi (sürüm 2026-12-04)'};},'Teşekkürler, bülten listemize eklendin.');
 }};
 
 function articleHTML(p){
@@ -92,84 +75,132 @@ init:function(root){
 }};
 
 /* ---------------- FORM YARDIMCILARI ---------------- */
-function field(id,label,type,ph,extra){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+(type||'text')+'" placeholder="'+(ph||'')+'" maxlength="200" '+(extra||'')+'></div>';}
-function bindForm(root,sel,msg){
-  var f=root.querySelector(sel);if(!f)return;
-  f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');if(m)m.innerHTML='<div class="ok-msg">'+msg+'</div>';});
+var CFG=window.KG_CFG||{},APP='https://app.kulupgo.com/',MAILTO='<a class="link" href="mailto:info@kulupgo.com">info@kulupgo.com</a>';
+function field(id,label,type,ph,extra){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+(type||'text')+'" placeholder="'+(ph||'')+'" maxlength="'+(type==='email'?120:80)+'" '+(extra||'')+'></div>';}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function msg(f,ok,t){var m=f.querySelector('.form-msg');if(m)m.innerHTML='<div class="'+(ok?'ok-msg':'err-msg')+'" role="'+(ok?'status':'alert')+'">'+t+'</div>';}
+var emailOk=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);};
+var bad=function(v){return /[<>"`\\]/.test(v);};
+function api(path,body){
+  if(!CFG.url||!CFG.key)return Promise.reject({code:'not_configured'});
+  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},20000);
+  return fetch(CFG.url.replace(/\/+$/,'')+path,{method:'POST',signal:ctl&&ctl.signal,headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)})
+   .then(function(r){clearTimeout(t);return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null;}catch(e){}if(!r.ok)throw {code:(j&&(j.error_code||j.code||j.message))||('http_'+r.status),status:r.status,j:j};return j;});},function(){clearTimeout(t);throw {code:'network'};});
 }
+function apiErr(e){var c=String(e&&e.code||'');
+  if(c==='not_configured'||c==='network')return 'Şu anda gönderilemedi. Lütfen birazdan tekrar dene ya da '+MAILTO+' adresine yaz.';
+  if(/rate|429/.test(c)||e.status===429)return 'Kısa sürede çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.';
+  if(/weak_password/.test(c))return 'Şifre çok zayıf. En az 8 karakter, harf ve rakam kullan.';
+  if(/bad_input|22023/.test(c))return 'Bilgileri kontrol edip tekrar dene.';
+  return 'Bir sorun oluştu. Tekrar dene ya da '+MAILTO+' adresine yaz.';}
+function lock(f,on){var b=f.querySelector('button[type=submit]');if(!b)return;if(on){b.dataset.t=b.innerHTML;b.innerHTML='Gönderiliyor…';b.disabled=true;}else{b.innerHTML=b.dataset.t||b.innerHTML;b.disabled=false;}}
+function bindLead(root,sel,build,okText){
+  var f=root.querySelector(sel);if(!f)return;
+  f.addEventListener('submit',function(e){e.preventDefault();if(f.dataset.busy)return;
+    if(f.elements.hp&&f.elements.hp.value)return msg(f,true,okText);
+    var d=build(f);if(typeof d==='string')return msg(f,false,d);
+    d.email=(d.email||'').trim().toLowerCase();
+    if(!d.name||d.name.trim().length<2)return msg(f,false,'Adını yaz.');
+    if(!emailOk(d.email))return msg(f,false,'Geçerli bir e-posta adresi yaz.');
+    if(d.phone&&d.phone.replace(/\D/g,'').length<10)return msg(f,false,'Telefon numarasını eksiksiz yaz.');
+    if(bad(d.name+(d.club||'')+(d.city||'')))return msg(f,false,'Ad ve kulüp alanlarında < > " ` \\ kullanılamaz.');
+    f.dataset.busy='1';lock(f,true);
+    api('/rest/v1/rpc/kg_submit_lead',{p_kind:d.kind,p_name:d.name.trim(),p_email:d.email,p_phone:d.phone||'',p_club:d.club||'',p_city:d.city||'',p_message:d.message||''})
+     .then(function(){f.reset();msg(f,true,okText);},function(x){msg(f,false,apiErr(x));})
+     .then(function(){delete f.dataset.busy;lock(f,false);});
+  });
+}
+var HP='<div class="hp" aria-hidden="true"><label>Bu alanı boş bırak<input name="hp" tabindex="-1" autocomplete="off"></label></div>';
+var CO_ROWS=[['Hizmet','KulüpGO · kulupgo.com'],['Marka','Vitrinweb · <a class="link" href="https://www.vitrinweb.com.tr" target="_blank" rel="noopener">vitrinweb.com.tr</a>'],['Ticaret unvanı','M-E Yapı Dekorasyon Maden İnşaat Sanayi ve Ticaret Anonim Şirketi'],['Merkez adresi','Işıktepe OSB Mahallesi, 75. Yıl Bulvarı No: 5, Nilüfer / Bursa'],['Ticaret sicil no','82360 · Bursa Ticaret ve Sanayi Odası (BTSO)'],['MERSİS no','0609048864400021'],['E-posta','<a class="link" href="mailto:info@kulupgo.com">info@kulupgo.com</a>']];
+P._CO_ROWS=CO_ROWS;
 
 /* ---------------- İLETİŞİM ---------------- */
 P['iletisim']={title:'İletişim | KulüpGO',
 html:function(){
-  var h=pageHero({crumb:'İletişim',eyebrow:'İletişim',title:'Bize yaz, sahaya dönelim.',lead:'Ürün, fiyat, kurulum ya da iş birliği. Hangi konuda olursa olsun mesajını bırak.',art:'ball'});
-  h+='<section class="sec"><div class="wrap split" style="align-items:start"><form class="form" id="contact-form">'+
+  var h=pageHero({crumb:'İletişim',eyebrow:'İletişim',title:'Bize yaz, sahaya dönelim.',lead:'Ürün, fiyat, kurulum ya da iş birliği. Hangi konuda olursa olsun mesajını bırak, iş günlerinde dönüş yapıyoruz.',art:'ball'});
+  h+='<section class="sec"><div class="wrap split" style="align-items:start"><form class="form" id="contact-form" novalidate>'+HP+
    '<div class="f2">'+field('c-ad','Ad soyad','text','Adın','required autocomplete="name"')+field('c-mail','E-posta','email','ornek@kulup.com','required autocomplete="email"')+'</div>'+
-   field('c-kulup','Kulüp adı','text','Varsa kulübünün adı')+
-   '<div class="field"><label for="c-konu">Konu</label><select id="c-konu"><option>Ürün hakkında soru</option><option>Fiyat ve plan</option><option>Kurulum ve veri aktarımı</option><option>Teknik destek</option><option>İş birliği</option></select></div>'+
-   '<div class="field"><label for="c-msg">Mesajın</label><textarea id="c-msg" maxlength="2000" required></textarea></div>'+
-   '<button class="btn primary lg" type="submit" style="justify-self:start">Mesajı gönder '+arrow()+'</button><div class="form-msg"></div></form>'+
-   '<div style="display:grid;gap:18px"><div class="card"><div class="ico">'+I('mail',2)+'</div><h4>E-posta</h4><p>[destek e-posta adresi]</p></div><div class="card"><div class="ico">'+I('phone',2)+'</div><h4>Telefon ve WhatsApp</h4><p>[telefon numarası]</p></div><div class="card"><div class="ico">'+I('pin',2)+'</div><h4>Adres</h4><p>[şirket adresi]</p></div><div class="card"><div class="ico">'+I('check',2)+'</div><h4>Çalışma saatleri</h4><p>[hafta içi çalışma saatleri]</p></div></div></div></section>';
+   '<div class="f2">'+field('c-tel','Telefon (isteğe bağlı)','tel','05xx xxx xx xx','autocomplete="tel"')+field('c-kulup','Kulüp adı','text','Varsa kulübünün adı','autocomplete="organization"')+'</div>'+
+   '<div class="field"><label for="c-konu">Konu</label><select id="c-konu" name="c-konu"><option>Ürün hakkında soru</option><option>Fiyat ve abonelik</option><option>Kurulum ve veri aktarımı</option><option>Teknik destek</option><option>Kişisel veriler (KVKK)</option><option>İş birliği</option></select></div>'+
+   '<div class="field"><label for="c-msg">Mesajın</label><textarea id="c-msg" name="c-msg" maxlength="2000" required></textarea></div>'+
+   '<p class="muted" style="font-size:.86rem;margin:0">Gönderdiğin bilgiler yalnızca talebini yanıtlamak için işlenir. Ayrıntılar: <a class="link" href="#kvkk">KVKK Aydınlatma Metni</a>.</p>'+
+   '<button class="btn primary lg" type="submit" style="justify-self:start">Mesajı gönder '+arrow()+'</button><div class="form-msg" aria-live="polite"></div></form>'+
+   '<div style="display:grid;gap:18px"><div class="card"><div class="ico">'+I('mail',2)+'</div><h4>E-posta</h4><p>'+MAILTO+'</p></div><div class="card"><div class="ico">'+I('pin',2)+'</div><h4>Adres</h4><p>Işıktepe OSB Mahallesi, 75. Yıl Bulvarı No: 5<br>Nilüfer / Bursa</p></div><div class="card"><div class="ico">'+I('check',2)+'</div><h4>Şirket</h4><p>KulüpGO, M-E Yapı Dekorasyon Maden İnşaat Sanayi ve Ticaret A.Ş.’nin Vitrinweb markası altında sunduğu bir hizmettir.</p></div></div></div></section>';
   return h;
 },
-init:function(r){bindForm(r,'#contact-form','Teşekkürler, mesajın alındı. (Taslak: form henüz sunucuya bağlı değil.)');}};
+init:function(r){bindLead(r,'#contact-form',function(f){var v=function(n){return f.elements[n].value.trim();};if(v('c-msg').length<5)return 'Mesajını yaz.';
+  return {kind:'contact',name:v('c-ad'),email:v('c-mail'),phone:v('c-tel'),club:v('c-kulup'),message:'['+v('c-konu')+'] '+v('c-msg')};},'Teşekkürler, mesajın bize ulaştı. En kısa sürede e-postayla dönüş yapacağız.');}};
 
 /* ---------------- DEMO ---------------- */
 P['demo']={title:'Demo talep et | KulüpGO',
 html:function(){
-  var h=pageHero({crumb:'Demo',eyebrow:'Demo talebi',title:'Kulübüne özel kısa bir gösterim.',lead:'Kulübünün büyüklüğünü ve ihtiyacını anlat. KulüpGO’yu senin kulübünün verisi üzerinde göstereceğimiz kısa bir görüşme ayarlayalım.',art:'flag'});
-  h+='<section class="sec"><div class="wrap split" style="align-items:start"><div>'+secHead('Görüşmede','Ne konuşacağız?')+'<div class="timeline">'+[['Kulübünü dinleriz','Kaç takım, kaç oyuncu, bugün neyi nasıl yapıyorsunuz?'],['Sana uygun planı seçeriz','Başlangıç, Profesyonel veya Kulüp. Limitleri birlikte kontrol ederiz.'],['Rolleri gösteririz','Yönetici, antrenör ve veli ekranlarını canlı geziriz.'],['30 günlük denemeyi başlatırız','İstersen kulübünü o görüşmede birlikte kurarız.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div>'+
-   '<form class="form card" id="demo-form" style="box-shadow:var(--sh);padding:32px"><div class="f2">'+field('d-ad','Ad soyad','text','Adın','required')+field('d-mail','E-posta','email','ornek@kulup.com','required')+'</div><div class="f2">'+field('d-tel','Telefon','tel','05xx xxx xx xx')+field('d-kulup','Kulüp adı','text','Kulübünün adı','required')+'</div>'+
-   '<div class="f2"><div class="field"><label for="d-rol">Kulüpteki rolün</label><select id="d-rol"><option>Kulüp sahibi</option><option>Yönetici</option><option>Antrenör</option><option>Diğer</option></select></div><div class="field"><label for="d-oyuncu">Yaklaşık oyuncu sayısı</label><select id="d-oyuncu"><option>60 ve altı</option><option>61–250</option><option>250 üstü</option></select></div></div>'+
-   '<div class="field"><label for="d-not">Eklemek istediğin bir şey var mı?</label><textarea id="d-not" maxlength="2000"></textarea></div><button class="btn primary lg" type="submit">Demo talep et '+arrow()+'</button><div class="form-msg"></div></form></div></section>';
+  var h=pageHero({crumb:'Demo',eyebrow:'Demo talebi',title:'Kulübüne özel kısa bir gösterim.',lead:'Kulübünün büyüklüğünü ve ihtiyacını anlat. KulüpGO’yu kulübünün iş akışı üzerinden göstereceğimiz kısa bir görüşme ayarlayalım.',art:'flag'});
+  h+='<section class="sec"><div class="wrap split" style="align-items:start"><div>'+secHead('Görüşmede','Ne konuşacağız?')+'<div class="timeline">'+[['Kulübünü dinleriz','Kaç takım, kaç oyuncu, bugün neyi nasıl yapıyorsunuz?'],['Rolleri gösteririz','Yönetici, antrenör, sporcu ve veli ekranlarını canlı geziriz.'],['Verini nasıl taşıyacağını konuşuruz','Oyuncu listen, takımların ve antrenörlerin sisteme nasıl gireceğini planlarız.'],['30 günlük denemeyi başlatırız','İstersen kulübünü o görüşmede birlikte kurarız.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div>'+
+   '<form class="form card" id="demo-form" novalidate style="box-shadow:var(--sh);padding:32px">'+HP+'<div class="f2">'+field('d-ad','Ad soyad','text','Adın','required autocomplete="name"')+field('d-mail','E-posta','email','ornek@kulup.com','required autocomplete="email"')+'</div><div class="f2">'+field('d-tel','Telefon','tel','05xx xxx xx xx','required autocomplete="tel"')+field('d-kulup','Kulüp adı','text','Kulübünün adı','required autocomplete="organization"')+'</div>'+
+   '<div class="f2">'+field('d-sehir','Şehir','text','Örn. Bursa','required')+'<div class="field"><label for="d-oyuncu">Yaklaşık oyuncu sayısı</label><select id="d-oyuncu" name="d-oyuncu"><option>60 ve altı</option><option>61–250</option><option>250 üstü</option></select></div></div>'+
+   '<div class="field"><label for="d-rol">Kulüpteki rolün</label><select id="d-rol" name="d-rol"><option>Kulüp başkanı / sahibi</option><option>Yönetici</option><option>Antrenör</option><option>Diğer</option></select></div>'+
+   '<div class="field"><label for="d-not">Eklemek istediğin bir şey var mı?</label><textarea id="d-not" name="d-not" maxlength="1500"></textarea></div>'+
+   '<p class="muted" style="font-size:.86rem;margin:0">Bilgilerin yalnızca demo görüşmesini planlamak için işlenir. <a class="link" href="#kvkk">KVKK Aydınlatma Metni</a></p>'+
+   '<button class="btn primary lg" type="submit">Demo talep et '+arrow()+'</button><div class="form-msg" aria-live="polite"></div></form></div></section>';
   return h;
 },
-init:function(r){bindForm(r,'#demo-form','Talebin alındı. (Taslak: form henüz sunucuya bağlı değil.)');}};
+init:function(r){bindLead(r,'#demo-form',function(f){var v=function(n){return f.elements[n].value.trim();};
+  if(v('d-kulup').length<2)return 'Kulüp adını yaz.';if(v('d-sehir').length<2)return 'Şehri yaz.';if(!v('d-tel'))return 'Telefon numaranı yaz.';
+  return {kind:'demo',name:v('d-ad'),email:v('d-mail'),phone:v('d-tel'),club:v('d-kulup'),city:v('d-sehir'),message:'Rol: '+v('d-rol')+' · Oyuncu: '+v('d-oyuncu')+(v('d-not')?' · Not: '+v('d-not'):'')};},'Talebin alındı. Görüşme için en kısa sürede seninle iletişime geçeceğiz.');}};
 
 /* ---------------- KAYIT ---------------- */
 P['kayit']={title:'30 gün ücretsiz dene | KulüpGO',
 html:function(){
-  return '<section class="auth"><div class="auth-art">'+SK.logo()+'<div><span class="eyebrow">30 günlük deneme</span><h2 style="font-size:clamp(2rem,4vw,3.2rem)">Kulübünü bu akşam kur.</h2><ul class="ticks" style="margin-top:28px"><li>Takımlarını ve oyuncularını ekle</li><li>Antrenörlerini davet et</li><li>İlk idmanın yoklamasını panelden al</li><li>Bir hesapla en fazla 3 kulüp açabilirsin</li></ul></div><p class="muted" style="font-size:.9rem">Davetle mi geldin? E-postandaki davet linkini kullan. Davet linkleri yalnızca davet edilen e-posta adresiyle kabul edilir.</p></div>'+
-  '<div class="auth-form"><h1 style="font-size:2.2rem;margin-bottom:8px">Hesap oluştur</h1><p class="muted" style="margin-bottom:28px">Zaten hesabın var mı? <a class="link" href="#giris">Giriş yap</a></p>'+
-  '<form class="form" id="signup"><div class="f2">'+field('k-ad','Ad soyad','text','Adın','required autocomplete="name"')+field('k-mail','E-posta','email','ornek@kulup.com','required autocomplete="email"')+'</div>'+
-  field('k-sifre','Şifre','password','En az 8 karakter','required minlength="8" autocomplete="new-password"')+field('k-kulup','Kulüp adı','text','Örn. Örnek Spor Kulübü','required')+
-  '<div class="field"><label for="k-slug">Kulüp adresin</label><div class="affix"><input id="k-slug" placeholder="kulubun-adi" aria-describedby="slug-h"><span>.kulupgo.com</span></div><small id="slug-h">Kulüp web sitesi ek hizmetini alırsan sitenin adresi bu olur.</small></div>'+
-  '<div class="notice"><b>Tek paket · 1.500 TL / ay.</b> İlk 30 gün ücretsiz, takım ve oyuncu sınırı yok.</div>'+
-  '<label style="display:flex;gap:10px;font-size:.92rem;align-items:flex-start"><input type="checkbox" name="site" style="margin-top:4px;width:18px;height:18px;accent-color:var(--ink)"><span>Kulüp web sitesi ek hizmetini de istiyorum <b>(+500 TL / ay)</b></span></label>'+
-  '<label style="display:flex;gap:10px;font-size:.88rem;align-items:flex-start"><input type="checkbox" required style="margin-top:4px;width:18px;height:18px;accent-color:var(--ink)"><span><a class="link" href="#mesafeli-satis">Satış sözleşmesini</a>, <a class="link" href="#gizlilik">gizlilik politikasını</a> ve <a class="link" href="#kvkk">KVKK aydınlatma metnini</a> okudum.</span></label>'+
-  '<button class="btn primary lg block" type="submit">30 günlük denemeyi başlat '+arrow()+'</button><div class="form-msg"></div></form></div></section>';
+  return '<section class="auth"><div class="auth-art">'+SK.logo()+'<div><span class="eyebrow">30 gün ücretsiz</span><h2 style="font-size:clamp(2rem,4vw,3.2rem)">Kulübünü bu akşam kur.</h2><ul class="ticks" style="margin-top:28px"><li>Kredi kartı gerekmez, deneme sonunda otomatik ücret alınmaz</li><li>Takımlarını ve oyuncularını ekle</li><li>Antrenör, sporcu ve velileri davet et</li><li>İlk idmanın yoklamasını telefondan al</li></ul></div><p class="muted" style="font-size:.9rem">Davetle mi geldin? Kulübün seni hangi e-postayla davet ettiyse <a class="link" href="'+APP+'">app.kulupgo.com</a> adresinde “Bir kulüp beni davet etti” seçeneğiyle o adresle hesap aç.</p></div>'+
+  '<div class="auth-form"><h1 style="font-size:2.2rem;margin-bottom:8px">Kulübünü kaydet</h1><p class="muted" style="margin-bottom:28px">Zaten hesabın var mı? <a class="link" href="'+APP+'">Giriş yap</a></p>'+
+  '<form class="form" id="signup" novalidate>'+HP+'<div class="f2">'+field('k-kulup','Kulüp adı','text','Örn. Yıldız Gençlik SK','required autocomplete="organization"')+field('k-sehir','Şehir','text','Örn. Bursa','required autocomplete="address-level1"')+'</div>'+
+  '<div class="f2">'+field('k-ad','Ad soyad','text','Adın ve soyadın','required autocomplete="name"')+field('k-tel','Telefon','tel','05xx xxx xx xx','required autocomplete="tel"')+'</div>'+
+  field('k-mail','E-posta','email','ornek@kulup.com','required autocomplete="email"')+
+  '<div class="field"><label for="k-sifre">Şifre</label><input id="k-sifre" name="k-sifre" type="password" maxlength="72" required minlength="8" autocomplete="new-password" aria-describedby="pw-h"><small id="pw-h">En az 8 karakter; harf ve rakam içersin.</small></div>'+
+  '<div class="notice"><b>Tek paket · 1.500 TL / ay + KDV.</b> İlk 30 gün ücretsiz, takım ve oyuncu sınırı yok. Deneme sonunda otomatik ücret alınmaz.</div>'+
+  '<label class="consent"><input type="checkbox" name="site"><span>Kulüp web sitesi ek hizmetiyle de ilgileniyorum <b>(+500 TL / ay + KDV)</b></span></label>'+
+  '<label class="consent"><input type="checkbox" name="terms" required><span><a class="link" href="#uyelik" target="_blank">Üyelik ve Hizmet Sözleşmesi</a>’ni, <a class="link" href="#veri-isleme" target="_blank">Veri İşleme Sözleşmesi</a>’ni ve <a class="link" href="#gizlilik" target="_blank">Gizlilik Politikası</a>’nı okudum, kabul ediyorum. <a class="link" href="#kvkk" target="_blank">KVKK Aydınlatma Metni</a>’ni okudum.</span></label>'+
+  '<label class="consent"><input type="checkbox" name="mkt"><span>Kampanya ve yenilikler hakkında e-posta ve SMS almak istiyorum (<a class="link" href="#ticari-ileti" target="_blank">onay metni</a>). İsteğe bağlıdır.</span></label>'+
+  '<button class="btn primary lg block" type="submit">30 günlük denemeyi başlat '+arrow()+'</button><div class="form-msg" aria-live="polite"></div></form></div></section>';
 },
 init:function(r){
-  var name=r.querySelector('#k-kulup'),slug=r.querySelector('#k-slug');
-  var tr={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'};
-  name.addEventListener('input',function(){
-    if(slug.dataset.touched)return;
-    slug.value=name.value.toLowerCase().replace(/[çğıöşü]/g,function(c){return tr[c];}).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  var f=r.querySelector('#signup');
+  f.addEventListener('submit',function(e){e.preventDefault();if(f.dataset.busy)return;
+    var v=function(n){return f.elements[n].value.trim();},em=v('k-mail').toLowerCase(),pw=f.elements['k-sifre'].value;
+    if(f.elements.hp.value)return;
+    if(v('k-kulup').length<2)return msg(f,false,'Kulüp adını yaz.');
+    if(v('k-sehir').length<2)return msg(f,false,'Şehri yaz.');
+    if(v('k-ad').length<3||v('k-ad').indexOf(' ')<0)return msg(f,false,'Adını ve soyadını yaz.');
+    if(bad(v('k-kulup')+v('k-sehir')+v('k-ad')))return msg(f,false,'Şu karakterler kullanılamaz: < > " ` \\');
+    if(v('k-tel').replace(/\D/g,'').length<10)return msg(f,false,'Telefon numaranı eksiksiz yaz.');
+    if(!emailOk(em))return msg(f,false,'Geçerli bir e-posta adresi yaz.');
+    if(pw.length<8||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(pw)||!/\d/.test(pw))return msg(f,false,'Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.');
+    if(!f.elements.terms.checked)return msg(f,false,'Devam etmek için sözleşmeyi onaylaman gerekiyor.');
+    f.dataset.busy='1';lock(f,true);
+    api('/auth/v1/signup?redirect_to='+encodeURIComponent(APP),{email:em,password:pw,data:{full_name:v('k-ad'),phone:v('k-tel'),club_name:v('k-kulup'),city:v('k-sehir'),website:!!f.elements.site.checked,terms_ok:true,marketing_ok:!!f.elements.mkt.checked,consent_version:'2026-12-04'}})
+     .then(function(){f.innerHTML='<div class="ok-msg" role="status" style="font-size:1rem;line-height:1.6"><b>Neredeyse hazır!</b><br><b>'+esc(em)+'</b> adresine doğrulama bağlantısı gönderdik. Bağlantıya tıkladığında kulübün kurulur ve 30 günlük denemen başlar.<br><span class="muted" style="font-size:.9rem">E-posta birkaç dakika içinde gelmezse gereksiz (spam) klasörüne bak. Daha önce kayıt olduysan <a class="link" href="'+APP+'">giriş yap</a> ya da şifreni yenile.</span></div>';},
+           function(x){msg(f,false,apiErr(x));})
+     .then(function(){delete f.dataset.busy;lock(f,false);});
   });
-  slug.addEventListener('input',function(){slug.dataset.touched='1';});
-  bindForm(r,'#signup','Hesabın hazır. (Taslak: kayıt henüz sunucuya bağlı değil.)');
 }};
 
 /* ---------------- GİRİŞ ---------------- */
 P['giris']={title:'Giriş | KulüpGO',
 html:function(){
   return '<section class="auth"><div class="auth-art">'+SK.logo()+'<div><span class="eyebrow">Tekrar hoş geldin</span><h2 style="font-size:clamp(2rem,4vw,3.2rem)">Takımın seni bekliyor.</h2><p class="lead" style="margin-top:18px">Yönetici, antrenör, sporcu ve veli aynı girişi kullanır. Seni rolüne uygun ekrana yönlendiririz.</p></div><div style="max-width:140px">'+SK.art('whistle')+'</div></div>'+
-  '<div class="auth-form"><h1 style="font-size:2.2rem;margin-bottom:8px">Giriş yap</h1><p class="muted" style="margin-bottom:28px">Hesabın yok mu? <a class="link" href="#kayit">30 gün ücretsiz dene</a></p>'+
-  '<form class="form" id="login"><div id="step1" class="form">'+field('g-mail','E-posta','email','ornek@kulup.com','required autocomplete="username"')+field('g-sifre','Şifre','password','','required autocomplete="current-password"')+'<a class="link" href="#giris" style="justify-self:start;font-size:.92rem">Şifremi unuttum</a><button class="btn primary lg block" type="submit">Giriş yap '+arrow()+'</button></div>'+
-  '<div class="form-msg"></div></form></div></section>';
-},
-init:function(r){
-  var f=r.querySelector('#login');
-  f.addEventListener('submit',function(e){e.preventDefault();
-    f.querySelector('.form-msg').innerHTML='<div class="ok-msg">Giriş başarılı. (Taslak: giriş henüz sunucuya bağlı değil.)</div>';
-  });
+  '<div class="auth-form"><h1 style="font-size:2.2rem;margin-bottom:8px">Giriş yap</h1><p class="muted" style="margin-bottom:28px">KulüpGO uygulaması <b>app.kulupgo.com</b> adresinde çalışır. Giriş, şifre yenileme ve davetle hesap açma işlemleri orada yapılır.</p>'+
+  '<a class="btn primary lg block" href="'+APP+'">Uygulamaya git '+arrow()+'</a>'+
+  '<p class="muted" style="margin-top:22px">Hesabın yok mu? <a class="link" href="#kayit">30 gün ücretsiz dene</a></p></div></section>';
 }};
 
 /* ---------------- HUKUKİ ---------------- */
 Object.keys(D.LEGAL).forEach(function(k){
   var L=D.LEGAL[k];
   P[k]={title:L.t+' | KulüpGO',html:function(){
-    return '<section class="page-hero"><div class="wrap" style="grid-template-columns:1fr"><div><div class="crumbs"><a href="#">Ana sayfa</a> / '+L.t+'</div><h1 style="font-size:clamp(2rem,4.5vw,3.4rem)">'+L.t+'</h1></div></div></section>'+
-    '<section class="sec"><div class="wrap legal"><div class="legal-note">'+L.intro+'</div>'+L.s.map(function(s){return '<h2>'+s[0]+'</h2><p>'+s[1]+'</p>';}).join('')+'<p class="muted" style="margin-top:36px;font-size:.9rem">Son güncelleme: [TARİH]</p></div></section>';
+    var body=L.s.map(function(s){var ps=Array.isArray(s[1])?s[1]:[s[1]];return '<h2>'+s[0]+'</h2>'+ps.map(function(t){return /^<(ul|ol|dl)/.test(t)?t:'<p>'+t+'</p>';}).join('');}).join('');
+    var links=Object.keys(D.LEGAL).filter(function(x){return x!==k;}).map(function(x){return '<a class="link" href="#'+x+'">'+D.LEGAL[x].t+'</a>';}).join(' · ');
+    return '<section class="page-hero"><div class="wrap" style="grid-template-columns:1fr"><div><div class="crumbs"><a href="#">Ana sayfa</a> / Hukuki / '+L.t+'</div><h1 style="font-size:clamp(2rem,4.5vw,3.4rem)">'+L.t+'</h1><p class="muted" style="margin-top:12px">'+(D.LEGAL_VER||'')+'</p></div></div></section>'+
+    '<section class="sec"><div class="wrap legal"><p class="lead">'+L.intro+'</p>'+body+'<div class="legal-foot"><p class="muted" style="font-size:.9rem">'+(D.LEGAL_VER||'')+' · Sorular için <a class="link" href="mailto:info@kulupgo.com">info@kulupgo.com</a></p><p class="muted" style="font-size:.9rem">Diğer metinler: '+links+'</p></div></div></section>';
   }};
 });
 

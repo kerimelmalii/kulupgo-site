@@ -7,7 +7,8 @@ const out='dist', read=f=>fs.readFileSync(f,'utf8');
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out+'/assets',{recursive:true});
 let html=read('index.html');
-const jsFiles=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
+const jsBlock=(html.match(/<!--js-->([\s\S]*?)<!--\/js-->/)||[,''])[1];
+const jsFiles=[...jsBlock.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
 const js=jsFiles.map(f=>read(f)).join(';\n');
 const cssSrc=read('css/site.css');
 const j=await transform(js,{minify:true,target:'es2018',legalComments:'none'});
@@ -21,6 +22,6 @@ html=html.replace(/<!--js-->[\s\S]*?<!--\/js-->/,`<script src="${jn}" defer></sc
          .replace(/<!--css-->[\s\S]*?<!--\/css-->/,`<link rel="stylesheet" href="${cn}">`);
 fs.writeFileSync(`${out}/index.html`,html);
 for(const d of ['fonts','.well-known','ornek']) fs.cpSync(d,`${out}/${d}`,{recursive:true});
-for(const f of ['favicon.svg','apple-touch-icon.png','og.png','robots.txt','sitemap.xml','404.html','CNAME','.nojekyll'])
+for(const f of ['config.js','favicon.svg','apple-touch-icon.png','og.png','robots.txt','sitemap.xml','404.html','CNAME','.nojekyll'])
   if(fs.existsSync(f)) fs.copyFileSync(f,`${out}/${f}`);
 console.log('ok',jn,j.code.length,'B',cn,c.code.length,'B');

@@ -16,7 +16,7 @@ function ctaBand(title,text){
 function plansHTML(){
   var p=D.PLANS[0];
   return '<article class="one"><div class="one-l"><span class="tag y" style="align-self:flex-start">Tek paket</span><h3>'+p.name+'</h3><p class="muted">'+p.tag+'</p>'+
-  '<div class="price"><b>'+fmt(p.m)+'</b><span>TL / ay</span></div><p class="muted" style="font-size:.92rem">İlk 30 gün ücretsiz · Aylık ödeme</p>'+
+  '<div class="price"><b>'+fmt(p.m)+'</b><span>TL / ay + KDV</span></div><p class="muted" style="font-size:.92rem">İlk 30 gün ücretsiz · Aylık ödeme · Otomatik ücretlendirme yok</p>'+
   '<a class="btn primary lg" href="#kayit">30 gün ücretsiz dene</a></div>'+
   '<ul class="ticks">'+p.feats.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></article>';
 }
@@ -31,15 +31,6 @@ var OPS=[
 ];
 var OPSUM=['Kayıt, lisans, sakatlık, ceza ve geçmiş, hepsi oyuncu kartında.','Yoklamadan idman planına, antrenörün günlük işi.','Fikstürden maç kadrosuna, olaylardan puana.','Kasa, aidat, maaş ve aylık gelir-gider.','Fiziksel testten dönem karnesine, veliyle paylaşılır.','Stok, kritik seviye ve oyuncu bazlı zimmet.'];
 /* ---------------- ANA SAYFA ---------------- */
-var REFS=[
- {name:'Altınşehir SK',role:'İlk kulübümüz',q:'[Kulüp yönetiminden kısa bir yorum eklenecek]',tag:'Yorum bekleniyor'},
- {name:'[Kulüp adı]',role:'Yönetici',q:'[Aidat ve ay sonu özeti hakkında yorum]',tag:'Taslak yer tutucu'},
- {name:'[Kulüp adı]',role:'Antrenör',q:'[Yoklama ve maç kadrosu hakkında yorum]',tag:'Taslak yer tutucu'},
- {name:'[Kulüp adı]',role:'Veli',q:'[Çocuğunun bilgisine ulaşmak hakkında yorum]',tag:'Taslak yer tutucu'},
- {name:'[Kulüp adı]',role:'Futbol okulu',q:'[Kayıt ve devam takibi hakkında yorum]',tag:'Taslak yer tutucu'},
- {name:'[Kulüp adı]',role:'Yönetici',q:'[Gelir-gider ve malzeme hakkında yorum]',tag:'Taslak yer tutucu'}
-];
-function refCard(c){return '<article class="ref"><div class="ref-top"><span class="ref-logo">LOGO</span><div><b>'+c.name+'</b><small>'+c.role+'</small></div></div><p>'+c.q+'</p><span class="tag" style="align-self:flex-start">'+c.tag+'</span></article>';}
 P['']={title:'KulüpGO | Futbol kulüpleri için yönetim paneli',
 html:function(){
   var h='';
@@ -47,15 +38,13 @@ html:function(){
    '<h1 class="rise d1">Sahayı sen yönet, gerisini <span class="brand">Kulüp<mark>GO</mark>.</span></h1>'+
    '<p class="lead rise d2">Kulübünün tüm işlemleri tek platformda: oyuncu, idman, maç, aidat ve malzeme. Her rol kendi ekranından bakar.</p>'+
    '<div class="hero-cta rise d3"><a class="btn primary lg" href="#kayit">30 gün ücretsiz dene</a><a class="btn lg" href="#demo">Demo talep et</a></div>'+
-   '<p class="hero-note rise d3">30 günlük deneme · Tek paket · Aylık 1.500 TL</p></div></section>';
+   '<p class="hero-note rise d3">30 gün ücretsiz · Tek paket · Aylık 1.500 TL + KDV</p></div></section>';
 
   h+='<section class="sec paper"><div class="wrap">'+secHead('Neler sunuyoruz','Her işlem, tek yerde.','Kulübünde yaptığın her iş bir modülde yazılı. Bir işlemi bir kez girersin, gerisi kendiliğinden güncellenir.',true)+
    '<div class="ops">'+OPS.map(function(o,i){return '<div class="op" tabindex="0"><div class="op-top"><span class="ico">'+I(o[0],1.6)+'</span><span class="op-n">'+o[2].length+' özellik</span></div><ul>'+o[2].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><div class="op-bot"><h3>'+o[1]+'</h3><p>'+OPSUM[i]+'</p></div></div>';}).join('')+'</div>'+
    '<p style="margin-top:40px;text-align:center"><a class="link" href="#ozellikler">Tüm özellikleri gör</a></p></div></section>';
 
-  h+='<section style="padding:0"><div class="wrap" style="text-align:center;margin-bottom:36px"><span class="eyebrow">Referanslar</span><h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Sahadaki kulüplerden.</h2></div>'+
-   '<div class="marq" aria-label="Referans kulüpler"><div class="marq-track">'+REFS.map(refCard).join('')+'<span style="display:contents" aria-hidden="true">'+REFS.map(refCard).join('')+'</span></div></div>'+
-   '<p style="text-align:center;margin-top:28px"><a class="link" href="#referanslar">Tüm referanslar</a></p></section>';
+
 
   var RI={yonetici:'building',antrenor:'whistle',sporcu:'ball',veli:'eye'};
   h+='<section class="sec dark"><div class="wrap">'+secHead('Dört rol, tek veri','Herkes yalnızca kendi işini görür.','Yönetici kulübü, antrenör takımlarını, sporcu kendi gelişimini, veli çocuğunu görür. Yetki uygulamada değil, veritabanında uygulanır.')+
@@ -73,14 +62,14 @@ html:function(){
 
   h+='<section class="sec paper"><div class="wrap split rev"><div>'+secHead('Ek hizmet','Kulübünün herkese açık vitrini.','Panele girdiğin fikstür ve sonuçlar kulübünün sitesine kendiliğinden yansır. Kulüp adı, rengi ve logosu sende, yeni sayfa açmana gerek yok.')+
    '<ul class="ticks"><li>Fikstür, sonuçlar ve kadro otomatik güncellenir</li><li>Oyuncu adı yalnızca veli izin verdiyse görünür</li><li>Adres: <b>kulubun-adi.kulupgo.com</b></li></ul>'+
-   '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px"><span class="tag y">Pakete +500 TL / ay</span><a class="btn" href="#web-sitesi">Web sitesini incele</a><a class="btn primary" href="ornek/" target="_blank" rel="noopener">Örnek siteyi gör</a></div></div><div>'+MK.clubSite()+'</div></div></section>';
+   '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px"><span class="tag y">Pakete +500 TL / ay + KDV</span><a class="btn" href="#web-sitesi">Web sitesini incele</a><a class="btn primary" href="ornek/" target="_blank" rel="noopener">Örnek siteyi gör</a></div></div><div>'+MK.clubSite()+'</div></div></section>';
 
   h+='<section class="sec dark"><div class="wrap">'+secHead('Güvenlik','Çocuklarının verisi, üst düzey güvenlikle korunur.','Kulüp izolasyonu, satır düzeyinde güvenlik, rol ve takım bazlı erişim. Kurallar ekranda değil, veritabanı seviyesinde uygulanır.')+
    '<div class="row c3" style="margin-bottom:44px"><div class="stat"><b>4</b><span>rol: yönetici, antrenör, sporcu ve veli</span></div><div class="stat"><b>7 sn</b><span>boyunca silme gibi işlemleri geri alma seçeneği</span></div><div class="stat"><b>4 hane</b><span>kulübe özel oyuncu numarası, örneğin 0012</span></div></div>'+
    '<div class="row c4">'+D.SECURITY.slice(0,4).map(function(s){return '<div class="card"><div class="ico">'+I(s.icon,2)+'</div><h4>'+s.t+'</h4><p>'+s.d+'</p></div>';}).join('')+'</div><p style="margin-top:36px"><a class="link" href="#guvenlik">Güvenlik sayfasının tamamı</a></p></div></section>';
 
   h+='<section class="sec"><div class="wrap">'+secHead('Fiyatlar','Tek paket, her şey dahil.','Takım, oyuncu ve personel sınırı yok. 30 günlük deneme ile başla, sonra aylık öde.')+
-   '<div class="one" style="margin-top:8px"><div class="one-l"><span class="tag y" style="align-self:flex-start">Tek paket</span><h3>KulüpGO</h3><div class="price"><b>1.500</b><span>TL / ay</span></div><p class="muted" style="font-size:.92rem">İlk 30 gün ücretsiz · Aylık ödeme</p><a class="btn primary lg" href="#kayit">30 gün ücretsiz dene</a></div><ul class="ticks">'+D.PLANS[0].feats.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>'+
+   '<div class="one" style="margin-top:8px"><div class="one-l"><span class="tag y" style="align-self:flex-start">Tek paket</span><h3>KulüpGO</h3><div class="price"><b>1.500</b><span>TL / ay + KDV</span></div><p class="muted" style="font-size:.92rem">İlk 30 gün ücretsiz · Aylık ödeme</p><a class="btn primary lg" href="#kayit">30 gün ücretsiz dene</a></div><ul class="ticks">'+D.PLANS[0].feats.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>'+
    '<p style="margin-top:28px"><a class="link" href="#fiyatlar">Fiyat ayrıntıları</a></p></div></section>';
 
   h+='<section class="sec paper"><div class="wrap">'+secHead('Blog','Kulüp yönetimine dair kısa yazılar.','Aidattan karneye, yoklamadan çocuk verisine.')+
@@ -134,8 +123,8 @@ html:function(){
   h+='<section class="sec paper"><div class="wrap">'+secHead('Yetki tablosu','Kim neyi görür, kim neyi düzenler?','Bu kurallar arayüzde değil, veritabanında uygulanır. Yani bir ekranı gizlemek değil, veriye erişimi kapatmak.')+
    '<div class="scroll"><table class="cmp perm"><thead><tr><th>Konu</th><th>Yönetici</th><th>Antrenör</th><th>Sporcu</th><th>Veli</th></tr></thead><tbody>'+
    D.PERM.map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+r.slice(1).map(function(c){return c==='x'?'<td><span class="lock">'+I('lock',2)+'Kapalı</span></td>':'<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div></div></section>';
-  h+='<section class="sec"><div class="wrap split"><div>'+secHead('Antrenör daveti','Antrenörü eklemek dört adım.','Antrenör eklendiğinde ona davet e-postası gider. Atandığı takımlar dışında hiçbir takımı görmez.')+'</div>'+
-   '<div class="timeline">'+[['Yönetici antrenörü ekler','Antrenörün e-posta adresini girer.'],['Davet e-postası gider','Antrenör bağlantıyla hesabını açar.'],['Takımlara atanır','Yönetici antrenörü takımlara atar, istediğinde takımdan çıkarır.'],['Rolüne uygun ekran açılır','Antrenör kendi menüsünü ve takımlarının oyuncularını görür.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div></section>';
+  h+='<section class="sec"><div class="wrap split"><div>'+secHead('Antrenör daveti','Antrenörü eklemek dört adım.','Antrenörü e-postasıyla davet edersin; o e-postayla hesap açtığında kulübüne kendiliğinden bağlanır. Atandığı takımlar dışında hiçbir takımı görmez.')+'</div>'+
+   '<div class="timeline">'+[['Yönetici antrenörü ekler','Antrenörün adını ve e-posta adresini girer.'],['Antrenör hesabını açar','app.kulupgo.com’da aynı e-postayla “Bir kulüp beni davet etti” seçeneğiyle kayıt olur.'],['Takımlara atanır','Yönetici antrenörü takımlara atar, istediğinde takımdan çıkarır.'],['Rolüne uygun ekran açılır','Antrenör kendi menüsünü ve takımlarının oyuncularını görür.']].map(function(s){return '<div><h4>'+s[0]+'</h4><p class="muted">'+s[1]+'</p></div>';}).join('')+'</div></div></section>';
   return h+ctaBand();
 },
 init:function(root){
@@ -153,7 +142,7 @@ init:function(root){
 P['fiyatlar']={title:'Fiyatlar | KulüpGO',
 html:function(){
   var h=pageHero({crumb:'Fiyatlar',eyebrow:'Fiyatlar',title:'Tek paket, her şey dahil.',lead:'Gizli ücret yok, takım ve oyuncu sınırı yok. 30 günlük deneme ile başla, sonra aylık öde.',art:'cards'});
-  h+='<section class="sec"><div class="wrap"><div id="plans">'+plansHTML('m')+'</div><p class="muted" style="margin-top:22px;font-size:.92rem">Fiyatlara uygulanacak vergi bilgisi yayından önce eklenecek. Bir hesap en fazla 3 kulüp açabilir.</p></div></section>';
+  h+='<section class="sec"><div class="wrap"><div id="plans">'+plansHTML('m')+'</div><p class="muted" style="margin-top:22px;font-size:.92rem">Fiyatlara KDV dahil değildir; KDV dahil aylık tutar 1.800 TL’dir (web sitesi ek hizmeti KDV dahil 600 TL). Deneme sonunda otomatik ücret alınmaz.</p></div></section>';
   h+='<section class="sec paper"><div class="wrap">'+secHead('Pakete dahil','Altı modül, hepsi tek fiyatta.')+
    '<div class="row c3">'+D.MODULES.map(function(m){return '<div class="card"><div class="ico">'+I(m.icon,2)+'</div><h4>'+m.title+'</h4><p>'+m.lead+'</p></div>';}).join('')+'</div></div></section>';
   h+='<section class="sec"><div class="wrap split"><div class="card" style="box-shadow:var(--sh);gap:18px"><span class="tag y" style="align-self:flex-start">Ek hizmet</span><h2 style="font-size:2rem">Kulüp web sitesi</h2><div class="price" id="site-price"><b>500</b><span>TL / ay</span></div><p class="muted">Paketin üstüne eklenir, aylık ödenir.</p><a class="btn primary" href="#web-sitesi">Detayları gör</a></div>'+
@@ -179,7 +168,7 @@ html:function(){
 P['web-sitesi']={title:'Kulüp web sitesi | KulüpGO',
 html:function(){
   var h=pageHero({crumb:'Kulüp web sitesi',eyebrow:'Ek hizmet',title:'Kulübünün herkese açık vitrini.',lead:'Panele girdiğin fikstür ve sonuçlar kulübünün sitesine kendiliğinden yansır. Yeni sayfa açmak, güncellemek, kopyalamak gerekmez.',art:'goal',
-   cta:'<div class="hero-cta" style="margin-top:28px"><a class="btn primary" href="#kayit">30 gün ücretsiz dene</a><a class="btn" href="ornek/" target="_blank" rel="noopener">Örnek siteyi gör</a><span class="tag y" style="align-self:center">Pakete +500 TL / ay</span></div>'});
+   cta:'<div class="hero-cta" style="margin-top:28px"><a class="btn primary" href="#kayit">30 gün ücretsiz dene</a><a class="btn" href="ornek/" target="_blank" rel="noopener">Örnek siteyi gör</a><span class="tag y" style="align-self:center">Pakete +500 TL / ay + KDV</span></div>'});
   h+='<section class="sec"><div class="wrap split"><div>'+secHead('Sitede ne var','Kulübün adı, rengi, logosu ve maçları.')+
    '<ul class="ticks"><li>Kulüp adı, rengi ve logosu</li><li>Fikstür ve sonuçlar</li><li>Kadro</li><li>Oyuncu adı yalnızca veli izin verdiyse görünür</li><li>Adres: <b>kulubun-adi.kulupgo.com</b></li><li class="no">İleride kulübün kendi alan adı da bağlanabilecek</li></ul></div><div>'+MK.clubSite()+'</div></div></section>';
   h+='<section class="sec paper"><div class="wrap">'+secHead('Kurulum','Üç adımda yayında.')+
