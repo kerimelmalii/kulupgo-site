@@ -549,3 +549,7 @@ dl.co dd{margin:0;color:var(--ink);font-weight:600}
 .legal-foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--rule,#e5e5ea)}
 .ftr-co{font-size:.82rem;line-height:1.6;opacity:.8;margin:28px 0 0;max-width:900px}
 .ftr-co a{text-decoration:underline}
+/* marka logosu (kullanıcının marka panosundan, birebir) */
+.logo img{display:block;height:30px;width:auto}
+.ftr .logo img{height:32px}
+@media(max-width:360px){.logo img{height:26px}}

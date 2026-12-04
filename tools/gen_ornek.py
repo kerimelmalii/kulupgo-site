@@ -87,7 +87,7 @@ def page(key,title,desc,body):
 <meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0F3D2E">
 <title>{e(title)} | {CLUB}</title><meta name="description" content="{e(desc)}">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"></head>
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="site.css"></head>
 <body>
 <div class="demo-bar"><span><b>Örnek site</b> · Altınşehir SK kurgusal bir örnektir, içerik ve sonuçlar gerçek değildir.</span><a href="../#web-sitesi">KulüpGO web sitesi hizmeti →</a></div>
 <header class="hdr"><div class="wrap hdr-in"><a class="brand" href="./">{badge(38)}<span>Altınşehir <b>SK</b></span></a>
