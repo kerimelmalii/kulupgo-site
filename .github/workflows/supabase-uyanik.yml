@@ -1,0 +1,33 @@
+name: Supabase'i uyanık tut
+# Ücretsiz plandaki Supabase projesi 7 gün hiç istek almazsa duraklatılır.
+# Bu iş her gün tek bir okuma isteği atar. İstek başarısız olursa iş kırmızıya döner ve GitHub e-posta gönderir.
+# Supabase Pro'ya geçilince bu dosya silinebilir.
+on:
+  schedule:
+    - cron: '17 5 * * *'   # her gün 08:17 (Türkiye saati)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: config.js
+          sparse-checkout-cone-mode: false
+      - name: Veritabanına bir okuma isteği at
+        run: |
+          # Adres ve publishable (herkese açık) anahtar sitedeki config.js'ten okunur.
+          URL=$(grep -oE "url:'[^']+'" config.js | cut -d"'" -f2)
+          KEY=$(grep -oE "key:'[^']+'" config.js | cut -d"'" -f2)
+          for i in 1 2 3; do
+            CODE=$(curl -s -m 30 -o /tmp/yanit.txt -w '%{http_code}' "$URL/rest/v1/profiles?select=id&limit=1" -H "apikey: $KEY" || echo 000)
+            echo "Deneme $i: HTTP $CODE"
+            if [ "$CODE" != "000" ] && [ "$CODE" -lt 500 ]; then echo "Supabase ayakta."; exit 0; fi
+            sleep 20
+          done
+          head -c 300 /tmp/yanit.txt || true
+          echo "::error::Supabase yanıt vermiyor. Proje duraklatılmış olabilir: https://supabase.com/dashboard/project/prhsvvrtndzgeiqotods"
+          exit 1
