@@ -69,7 +69,7 @@
   "rewrites": [
     {
       "source": "/katil/:code",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }

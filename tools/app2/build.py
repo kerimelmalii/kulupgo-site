@@ -66,7 +66,7 @@ csp="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; fo
 for h in v['headers']:
     for x in h['headers']:
         if x['key']=='Content-Security-Policy':x['value']=csp
-v['rewrites']=[{'source':'/katil/:code','destination':'/index.html'}]
+v['rewrites']=[{'source':'/katil/:code','destination':'/'}]
 hs=[h for h in v['headers'] if h['source'] not in ('/(index.html)?','/app.js','/(app|kg|config).js','/vendor/(.*)')]
 hs.append({'source':'/(index.html)?','headers':[{'key':'Cache-Control','value':'public, max-age=0, must-revalidate'}]})
 hs.append({'source':'/(app|kg|config).js','headers':[{'key':'Cache-Control','value':'public, max-age=0, must-revalidate'}]})
