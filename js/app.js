@@ -8,16 +8,16 @@ function shell(){
   var app=document.getElementById('shell');
   app.innerHTML=
   '<a class="skip" href="#icerik" id="skip">İçeriğe geç</a>'+
-  '<div class="announce" role="region" aria-label="Duyuru"><div class="wrap"><b>Yeni sezon</b><span>Yeni kulüpler 30 günlük deneme ile başlar.</span><a href="#kayit">Hemen dene</a></div></div>'+
+  '<div class="announce" role="region" aria-label="Duyuru"><div class="wrap"><b>Yeni sezon</b><span>Kulübünüz doğrulandıktan sonra 30 gün ücretsiz kullanırsınız.</span><a href="#demo">Demo talep edin</a></div></div>'+
   '<header class="hdr" id="hdr"><div class="wrap">'+SK.logo()+
   '<nav class="nav" id="nav" aria-label="Ana menü">'+NAV.map(function(n){return '<a href="#'+n[0]+'" data-r="'+n[0]+'">'+n[1]+'</a>';}).join('')+MORE.map(function(n){return '<a class="more" href="#'+n[0]+'" data-r="'+n[0]+'">'+n[1]+'</a>';}).join('')+'</nav>'+
-  '<div class="hdr-cta"><a class="btn sm" href="https://app.kulupgo.com/">Giriş</a><a class="btn primary sm" href="#kayit">30 gün ücretsiz dene</a></div>'+
+  '<div class="hdr-cta"><a class="btn sm" href="https://app.kulupgo.com/">Giriş</a><a class="btn primary sm" href="#demo">Demo talep edin</a></div>'+
   '<button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false">'+I('menu',2)+'</button></div></header>'+
   '<main id="icerik" tabindex="-1"></main>'+
   '<footer class="ftr"><div class="wrap"><div class="ftr-grid"><div>'+SK.logo()+'<p>Futbol kulüpleri için yönetim yazılımı. Oyuncu, idman, maç, aidat ve malzeme tek panelde.</p></div>'+
   '<div><p class="fh">Ürün</p><ul><li>'+link('ozellikler','Özellikler')+'</li><li>'+link('panel','Roller ve ekranlar')+'</li><li>'+link('fiyatlar','Fiyatlar')+'</li><li>'+link('guvenlik','Güvenlik')+'</li><li>'+link('web-sitesi','Kulüp web sitesi')+'</li></ul></div>'+
-  '<div><p class="fh">Şirket</p><ul><li>'+link('hakkimizda','Hakkımızda')+'</li><li>'+link('blog','Blog')+'</li><li>'+link('iletisim','İletişim')+'</li><li>'+link('demo','Demo talep et')+'</li></ul></div>'+
-  '<div><p class="fh">Destek</p><ul><li>'+link('sss','Sık sorulan sorular')+'</li><li><a href="https://app.kulupgo.com/">Giriş yap</a></li><li>'+link('kayit','30 gün ücretsiz dene')+'</li></ul></div>'+
+  '<div><p class="fh">Şirket</p><ul><li>'+link('hakkimizda','Hakkımızda')+'</li><li>'+link('blog','Blog')+'</li><li>'+link('iletisim','İletişim')+'</li><li>'+link('demo','Demo talep edin')+'</li></ul></div>'+
+  '<div><p class="fh">Destek</p><ul><li>'+link('sss','Sık sorulan sorular')+'</li><li><a href="https://app.kulupgo.com/">Giriş yap</a></li></ul></div>'+
   '<div><p class="fh">Hukuki</p><ul><li>'+link('uyelik','Üyelik ve hizmet sözleşmesi')+'</li><li>'+link('gizlilik','Gizlilik politikası')+'</li><li>'+link('kvkk','KVKK aydınlatma metni')+'</li><li>'+link('veri-isleme','Veri işleme sözleşmesi')+'</li><li>'+link('mesafeli-satis','Mesafeli satış sözleşmesi')+'</li><li>'+link('on-bilgilendirme','Ön bilgilendirme formu')+'</li><li>'+link('iade','İptal ve iade')+'</li><li>'+link('cerez','Çerez politikası')+'</li><li>'+link('ticari-ileti','Ticari ileti onayı')+'</li></ul></div></div>'+
   '<div class="ftr-co">KulüpGO bir <a href="https://www.vitrinweb.com.tr" target="_blank" rel="noopener">Vitrinweb</a> hizmetidir. '+link('sirket-bilgileri','Şirket bilgileri')+'</div>'+'<div class="ftr-bot"><span>© '+new Date().getFullYear()+' KulüpGO · Vitrinweb. Tüm hakları saklıdır.</span><span><a href="#gizlilik">Gizlilik</a> · <a href="#kvkk">KVKK</a> · <a href="#cerez">Çerezler</a></span></div></div></footer>';
   var hdr=document.getElementById('hdr'),b=document.getElementById('burger');
