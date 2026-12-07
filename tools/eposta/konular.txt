@@ -1,8 +1,8 @@
 Supabase > Authentication > Emails > Templates
 
-Confirm signup         → Konu: KulüpGO hesabını doğrula   (dosya: sablonlar/confirmation.html)
-Invite user            → Konu: KulüpGO’ya davet edildin   (dosya: sablonlar/invite.html)
-Magic link             → Konu: KulüpGO giriş bağlantın   (dosya: sablonlar/magic_link.html)
-Change email address   → Konu: Yeni e-posta adresini doğrula   (dosya: sablonlar/email_change.html)
-Reset password         → Konu: KulüpGO şifreni yenile   (dosya: sablonlar/recovery.html)
-Reauthentication       → Konu: KulüpGO doğrulama kodun   (dosya: sablonlar/reauthentication.html)
+Confirm signup         → Konu: KulüpGO hesabınızı doğrulayın   (dosya: sablonlar/confirmation.html)
+Invite user            → Konu: KulüpGO başkan hesabınız açıldı   (dosya: sablonlar/invite.html)
+Magic link             → Konu: KulüpGO giriş bağlantınız   (dosya: sablonlar/magic_link.html)
+Change email address   → Konu: Yeni e-posta adresinizi doğrulayın   (dosya: sablonlar/email_change.html)
+Reset password         → Konu: KulüpGO şifre yenileme kodunuz: {{ .Token }}   (dosya: sablonlar/recovery.html)
+Reauthentication       → Konu: KulüpGO doğrulama kodunuz   (dosya: sablonlar/reauthentication.html)

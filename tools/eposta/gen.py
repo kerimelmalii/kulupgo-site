@@ -44,33 +44,35 @@ def mail(pre,kicker,img,title,body,action='',extra='',note=''):
 </table></td></tr>
 <tr><td class="px" style="padding:22px 32px 0;font-family:{F};font-size:12px;line-height:1.7;color:{MUTED}">
 <b style="color:{INK}">KulüpGO</b> · Futbol kulüpleri için yönetim yazılımı<br>
-Bu e-postayı KulüpGO hesabınla ilgili bir işlem yapıldığı için aldın. Sorun olursa bu e-postayı yanıtlama; <a href="mailto:info@kulupgo.com" style="color:{NAVY};font-weight:700;text-decoration:none">info@kulupgo.com</a> adresine yaz.<br>
+Bu e-postayı KulüpGO hesabınızla ilgili bir işlem yapıldığı için aldınız. Sorularınız için bu e-postayı yanıtlamayın; <a href="mailto:info@kulupgo.com" style="color:{NAVY};font-weight:700;text-decoration:none">info@kulupgo.com</a> adresine yazın.<br>
 KulüpGO bir <a href="https://www.vitrinweb.com.tr" style="color:{MUTED}">Vitrinweb</a> hizmetidir · M-E Yapı Dekorasyon Maden İnşaat San. ve Tic. A.Ş. · Nilüfer / Bursa<br>
 <a href="{SITE}" style="color:{NAVY};font-weight:700;text-decoration:none">kulupgo.com</a> &nbsp;·&nbsp; <a href="https://app.kulupgo.com" style="color:{NAVY};font-weight:700;text-decoration:none">app.kulupgo.com</a> &nbsp;·&nbsp; <a href="{SITE}/#gizlilik" style="color:{MUTED}">Gizlilik</a>
 </td></tr>
 </table></td></tr></table></body></html>'''
 hi='Merhaba{{ if .Data.full_name }} {{ .Data.full_name }}{{ end }},'
-ign='Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin, hesabında bir değişiklik olmaz.'
+ign='Bu isteği siz yapmadıysanız bu e-postayı dikkate almayın; hesabınızda bir değişiklik olmaz.'
 U='{{ .ConfirmationURL }}'
 T={
-'confirmation':('KulüpGO hesabını doğrula','Bir adım kaldı: e-postanı doğrula, kulübün hazır olsun.','Hesap doğrulama','dogrula','Kulübün seni bekliyor',
-  f'{hi}<br>KulüpGO’ya hoş geldin. {{{{ if .Data.club_name }}}}<b style="color:{INK}">{{{{ .Data.club_name }}}}</b> için hesabını{{{{ else }}}}Hesabını{{{{ end }}}} açmak üzere tek adım kaldı: e-posta adresini doğrula.',
-  button('Hesabımı doğrula',U),
-  steps([('30 gün ücretsiz deneme','doğruladığın anda başlar, kart bilgisi istemez.'),('Kulübünü kur:','takımlarını ve oyuncularını ekle.'),('Ekibini davet et:','antrenörler, sporcular ve veliler kendi ekranlarını görür.')]),ign),
-'invite':('KulüpGO’ya davet edildin','Kulübün seni KulüpGO’ya davet etti.','Davet','davet','Kadroya katıl',
-  'Merhaba,<br>Kulübün seni KulüpGO’ya davet etti. Daveti kabul edip şifreni belirlediğinde idman programını, maçları ve sana açılan bilgileri tek yerden görebileceksin.',
-  button('Daveti kabul et',U),'','Bu daveti beklemiyorsan e-postayı yok sayabilirsin.'),
-'magic_link':('KulüpGO giriş bağlantın','Tek dokunuşla giriş yap.','Giriş','giris','Giriş bağlantın hazır',
-  f'{hi}<br>KulüpGO’ya giriş yapmak için aşağıdaki düğmeye bas. Bağlantı kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.',
+'confirmation':('KulüpGO hesabınızı doğrulayın','Son adım: e-posta adresinizi doğrulayın.','Hesap doğrulama','dogrula','E-posta adresinizi doğrulayın',
+  f'{hi}<br>Kulübünüzün davet bağlantısıyla KulüpGO hesabınızı oluşturdunuz. Hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.',
+  button('E-postamı doğrula',U),
+  steps([('E-postanızı doğrulayın:','aşağıdaki düğmeyle tek adımda.'),('Kulübünüz onaylar:','veliler hemen giriş yapar; sporcu, antrenör ve yönetici başvurularını kulüp başkanı onaylar.'),('Takip edin:','idman programı, maçlar ve gelişim bilgileri tek yerde.')]),ign),
+'invite':('KulüpGO başkan hesabınız açıldı','Kulübünüz doğrulandı; şifrenizi belirleyip başlayın.','Başkan hesabı','davet','Kulübünüz hazır',
+  f'{hi}<br>Kulübünüzün doğrulaması tamamlandı ve KulüpGO başkan hesabınız açıldı. 30 günlük kullanım süreniz başladı. Giriş yapmak için önce şifrenizi belirleyin.',
+  button('Şifremi belirle',U),
+  steps([('Şifrenizi belirleyin:','düğme uygulamayı açar; sözleşmeleri onaylayıp şifrenizi kaydedersiniz.'),('Kulübünüzü kurun:','takımlarınızı ve oyuncularınızı ekleyin.'),('Ekibinizi davet edin:','Kulüp sayfasından antrenör, sporcu ve veli bağlantıları oluşturun.')]),
+  'Bu e-postayı beklemiyorsanız dikkate almayın veya <a href="mailto:info@kulupgo.com" style="color:'+NAVY+'">info@kulupgo.com</a> adresine yazın.'),
+'magic_link':('KulüpGO giriş bağlantınız','Tek dokunuşla giriş yapın.','Giriş','giris','Giriş bağlantınız hazır',
+  f'{hi}<br>KulüpGO’ya giriş yapmak için aşağıdaki düğmeye basın. Bağlantı kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.',
   button('Giriş yap',U),'',ign),
-'email_change':('Yeni e-posta adresini doğrula','E-posta adresi değişikliğini onayla.','Hesap','giris','Yeni adresini doğrula',
-  f'{hi}<br>KulüpGO hesabının e-posta adresini <b style="color:{INK}">{{{{ .Email }}}}</b> adresinden <b style="color:{INK}">{{{{ .NewEmail }}}}</b> adresine değiştirmek istedin. Onaylamak için aşağıdaki düğmeye bas.',
-  button('Değişikliği onayla',U),'',f'Bu değişikliği sen istemediysen hemen şifreni değiştir ve <a href="mailto:info@kulupgo.com" style="color:{NAVY}">info@kulupgo.com</a> adresine yaz.'),
-'recovery':('KulüpGO şifreni yenile','Şifre yenileme isteğin: yeni şifreni belirle.','Şifre yenileme','sifre','Yeni şifreni belirle',
-  f'{hi}<br>KulüpGO hesabın için şifre yenileme isteği aldık. Aşağıdaki düğmeye basınca uygulama açılır ve yeni şifreni yazarsın. Bağlantı kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.',
-  button('Yeni şifre belirle',U),'',ign+' Şifren değişmez.'),
-'reauthentication':('KulüpGO doğrulama kodun','Doğrulama kodun: {{ .Token }}','Güvenlik','kod','Doğrulama kodun',
-  f'{hi}<br>İşlemi tamamlamak için bu kodu uygulamaya gir. Kodu kimseyle paylaşma; KulüpGO ekibi senden asla kod istemez.',
+'email_change':('Yeni e-posta adresinizi doğrulayın','E-posta adresi değişikliğini onaylayın.','Hesap','giris','Yeni adresinizi doğrulayın',
+  f'{hi}<br>KulüpGO hesabınızın e-posta adresini <b style="color:{INK}">{{{{ .Email }}}}</b> adresinden <b style="color:{INK}">{{{{ .NewEmail }}}}</b> adresine değiştirmek istediniz. Onaylamak için aşağıdaki düğmeye basın.',
+  button('Değişikliği onayla',U),'',f'Bu değişikliği siz istemediyseniz hemen şifrenizi değiştirin ve <a href="mailto:info@kulupgo.com" style="color:{NAVY}">info@kulupgo.com</a> adresine yazın.'),
+'recovery':('KulüpGO şifre yenileme kodunuz: {{ .Token }}','Şifre yenileme kodunuz: {{ .Token }}','Şifre yenileme','sifre','Şifre yenileme kodunuz',
+  f'{hi}<br>KulüpGO hesabınız için şifre yenileme isteği aldık. Aşağıdaki 6 haneli kodu uygulamadaki şifre yenileme ekranına yazın ve yeni şifrenizi belirleyin. Kod kısa bir süre geçerlidir ve yalnızca bir kez kullanılabilir.',
+  code_box('{{ .Token }}'),'',ign+' Şifreniz değişmez. KulüpGO ekibi sizden asla bu kodu istemez.'),
+'reauthentication':('KulüpGO doğrulama kodunuz','Doğrulama kodunuz: {{ .Token }}','Güvenlik','kod','Doğrulama kodunuz',
+  f'{hi}<br>İşlemi tamamlamak için bu kodu uygulamaya girin. Kodu kimseyle paylaşmayın; KulüpGO ekibi sizden asla kod istemez.',
   code_box('{{ .Token }}'),'',ign),
 }
 NAMES={'confirmation':'Confirm signup','invite':'Invite user','magic_link':'Magic link','email_change':'Change email address','recovery':'Reset password','reauthentication':'Reauthentication'}

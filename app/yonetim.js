@@ -13,7 +13,7 @@ var kb=function(n){return n?(n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n
 var ROLE={admin:'Yönetici',coach:'Antrenör',player:'Sporcu',veli:'Veli'};
 var LS={new:['Yeni','warn'],contacted:['Görüşüldü','neu'],won:['Kazanıldı','good'],lost:['Kaybedildi','neu'],spam:['Spam','bad']};
 var LK={demo:'Demo talebi',contact:'İletişim',subscribe:'Abonelik talebi',cancel:'Abonelik iptali',newsletter:'Bülten'};
-var EV={signup:'Kayıt oldu',login:'Giriş yaptı',logout:'Çıkış yaptı',club_created:'Kulüp kurdu',club_updated:'Kulüp bilgisini güncelledi',invite_created:'Davet oluşturdu',invite_accepted:'Daveti kabul etti',invite_revoked:'Daveti iptal etti',member_added:'Üye ekledi',member_removed:'Üye çıkardı',password_changed:'Şifre değiştirdi',export:'Veri indirdi',account_deleted:'Hesabını sildi',admin_club_changed:'Yönetici kulüp durumunu değiştirdi',admin_club_deleted:'Yönetici kulübü sildi'};
+var EV={signup:'Kayıt oldu',login:'Giriş yaptı',logout:'Çıkış yaptı',club_created:'Kulüp kurdu',club_updated:'Kulüp bilgisini güncelledi',invite_created:'Davet oluşturdu',invite_accepted:'Daveti kabul etti',invite_revoked:'Daveti iptal etti',member_added:'Üye ekledi',member_removed:'Üye çıkardı',password_changed:'Şifre değiştirdi',export:'Veri indirdi',account_deleted:'Hesabını sildi',admin_club_changed:'Yönetici kulüp durumunu değiştirdi',admin_club_deleted:'Yönetici kulübü sildi',owner_created:'Başkan hesabı açıldı',joined:'Davetle katıldı',link_created:'Davet bağlantısı oluşturdu',member_approved:'Üyeyi onayladı',member_rejected:'Başvuruyu reddetti',perms_changed:'Yönetici yetkilerini değiştirdi',kid_added:'Çocuk ekledi',password_set:'Şifre belirledi',terms_accepted:'Sözleşmeleri onayladı',child_password_reset:'Sporcu şifresini yeniledi'};
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},3200)}
 function errMsg(e){var c=String((e&&(e.code||e.message))||'');if(c.indexOf('forbidden')>=0)return 'Bu işlem için yetkin yok.';if(c==='network')return 'Bağlantı kurulamadı.';if(c.indexOf('confirm_mismatch')>=0)return 'Kulüp adı birebir aynı yazılmalı.';if(/JWT|401|not_authenticated/.test(c))return 'Oturum sona erdi, tekrar giriş yap.';return 'İşlem yapılamadı: '+c}
 function status(c){if(c.status==='trial'){var d=days(c.trial_ends_at);return d>0?'<span class="pill '+(d<=7?'warn':'good')+'">Deneme · '+d+' gün</span>':'<span class="pill bad">Deneme bitti</span>'}
@@ -25,6 +25,26 @@ function csv(name,rows){
   var s='﻿'+keys.join(';')+'\n'+rows.map(function(r){return keys.map(function(k){return q(r[k])}).join(';')}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function rpc(fn,a){return kg.rpc(fn,a||{},{auth:true,timeout:30000})}
+/* KulüpGO sunucu fonksiyonu (başkan hesabı açma) */
+function edge(action,body){return kg.auth.getSession().then(function(r){var ss=r&&r.data&&r.data.session;if(!ss)throw {code:'not_authenticated'};
+  return fetch(CFG.url.replace(/\/+$/,'')+'/functions/v1/kulupgo',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+ss.access_token,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:action},body||{}))})
+    .catch(function(){throw {code:'network'}}).then(function(res){return res.json().catch(function(){return {}}).then(function(j){if(!res.ok||j.error)throw {code:j.error||('http_'+res.status)};return j})})})}
+var OWN_ERR={bad_email:'Geçerli bir e-posta adresi yazın.',bad_input:'Kulüp adını yazın (en az 2 harf).',invite_failed:'Davet e-postası gönderilemedi. Supabase e-posta ayarlarını kontrol edin.',rate_limited:'Çok fazla deneme yapıldı; biraz sonra tekrar deneyin.',forbidden:'Bu işlem için yetkiniz yok.',server_not_configured:'Sunucu fonksiyonu kurulmamış.',http_404:'Sunucu fonksiyonu (kulupgo) bulunamadı.'};
+function ownerForm(id){var l=id?(cache.leads||[]).find(function(x){return x.id===id}):null;l=l||{};
+  var d=$('drawer'),p=$('dPn');d.classList.add('open');document.body.style.overflow='hidden';
+  var f=function(lb,n,v,t,ex){return '<label class="f">'+lb+'<input name="'+n+'" type="'+(t||'text')+'" value="'+esc(v||'')+'" '+(ex||'')+'></label>'};
+  p.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h2 id="dT">Başkan hesabı aç</h2><span class="sub">Telefonla doğrulanan kulüp için</span></div><button class="btn sm" data-a="closeD" aria-label="Kapat">Kapat</button></div>'+
+   '<form class="card" id="ownerF" data-lead="'+esc(l.id||'')+'">'+f('Başkanın adı soyadı','full_name',l.name,'text','required maxlength="80" autocomplete="off"')+f('E-posta','email',l.email,'email','required maxlength="120" autocomplete="off"')+
+   f('Telefon','phone',l.phone,'tel','maxlength="20"')+f('Kulüp adı','club',l.club,'text','required minlength="2" maxlength="80"')+f('Şehir','city',l.city,'text','maxlength="40"')+
+   '<p class="sub">Kulüp ve başkan hesabı açılır, 30 günlük kullanım süresi şimdi başlar. Başkana şifresini belirlemesi için davet e-postası gider. Bu e-postayla zaten bir hesap varsa kulüp o hesaba bağlanır.</p>'+
+   '<div class="acts"><button class="btn pri" type="submit">Hesabı aç ve davet gönder</button></div></form>';
+  p.querySelector('input').focus()}
+document.addEventListener('submit',function(e){if(e.target.id!=='ownerF')return;e.preventDefault();var F=e.target,b=F.querySelector('button[type=submit]');if(b.disabled)return;
+  var v=function(n){return F.elements[n].value.trim()};b.disabled=true;b.textContent='Açılıyor…';
+  edge('create-owner',{email:v('email'),full_name:v('full_name'),phone:v('phone'),club:v('club'),city:v('city'),lead_id:F.dataset.lead||null}).then(function(r){
+    toast(r.invited?'Kulüp açıldı; başkana davet e-postası gönderildi.':'Kulüp açıldı ve mevcut hesaba bağlandı.');closeD();cache.clubs=null;
+    return rpc('adm_overview').then(function(o){cache.ov=o;shell();show('talepler')})
+  }).catch(function(x){b.disabled=false;b.textContent='Hesabı aç ve davet gönder';toast(OWN_ERR[x&&x.code]||errMsg(x))})});
 
 /* ---------- giriş ---------- */
 function loginView(msg){
@@ -125,9 +145,9 @@ function vUsers(m){
 /* ---------- talepler ---------- */
 function vLeads(m){
   rpc('adm_leads',{p_status:filt.leadS}).then(function(ld){cache.leads=ld;
-    m.innerHTML='<div class="bar">'+[['','Tümü']].concat(Object.keys(LS).map(function(k){return [k,LS[k][0]]})).map(function(s){return '<button class="chip" data-a="ls" data-v="'+s[0]+'" aria-pressed="'+(filt.leadS===s[0])+'">'+s[1]+'</button>'}).join('')+'<span class="grow"></span><button class="btn sm" data-a="csv" data-k="leads">CSV indir</button></div>'+
+    m.innerHTML='<div class="bar">'+[['','Tümü']].concat(Object.keys(LS).map(function(k){return [k,LS[k][0]]})).map(function(s){return '<button class="chip" data-a="ls" data-v="'+s[0]+'" aria-pressed="'+(filt.leadS===s[0])+'">'+s[1]+'</button>'}).join('')+'<span class="grow"></span><button class="btn sm pri" data-a="ownerForm">Başkan hesabı aç</button><button class="btn sm" data-a="csv" data-k="leads">CSV indir</button></div>'+
     '<div class="tw"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kişi</th><th>Kulüp</th><th>Mesaj</th><th>Durum ve not</th></tr></thead><tbody>'+
-    (ld.map(function(l){return '<tr><td>'+dt(l.created_at,1)+'</td><td>'+esc(LK[l.kind]||l.kind)+'</td><td><b>'+esc(l.name)+'</b><span class="sub"><a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a></span>'+(l.phone?'<span class="sub"><a href="tel:'+esc(l.phone)+'">'+esc(l.phone)+'</a></span>':'')+'</td><td>'+esc(l.club||'—')+'<span class="sub">'+esc(l.city||'')+'</span></td><td class="msg">'+esc(l.message||'')+'</td><td><select class="inl" data-lead="'+esc(l.id)+'" aria-label="Durum">'+Object.keys(LS).map(function(k){return '<option value="'+k+'" '+(l.status===k?'selected':'')+'>'+LS[k][0]+'</option>'}).join('')+'</select><textarea data-leadnote="'+esc(l.id)+'" maxlength="2000" placeholder="Not" style="display:block;margin-top:6px;width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px">'+esc(l.admin_note||'')+'</textarea><button class="btn sm" style="margin-top:6px" data-a="leadSave" data-id="'+esc(l.id)+'">Kaydet</button></td></tr>'}).join('')||'<tr><td colspan="6" class="empty">Talep yok</td></tr>')+'</tbody></table></div>';
+    (ld.map(function(l){return '<tr><td>'+dt(l.created_at,1)+'</td><td>'+esc(LK[l.kind]||l.kind)+'</td><td><b>'+esc(l.name)+'</b><span class="sub"><a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a></span>'+(l.phone?'<span class="sub"><a href="tel:'+esc(l.phone)+'">'+esc(l.phone)+'</a></span>':'')+'</td><td>'+esc(l.club||'—')+'<span class="sub">'+esc(l.city||'')+'</span></td><td class="msg">'+esc(l.message||'')+'</td><td><select class="inl" data-lead="'+esc(l.id)+'" aria-label="Durum">'+Object.keys(LS).map(function(k){return '<option value="'+k+'" '+(l.status===k?'selected':'')+'>'+LS[k][0]+'</option>'}).join('')+'</select><textarea data-leadnote="'+esc(l.id)+'" maxlength="2000" placeholder="Not" style="display:block;margin-top:6px;width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px">'+esc(l.admin_note||'')+'</textarea><button class="btn sm" style="margin-top:6px" data-a="leadSave" data-id="'+esc(l.id)+'">Kaydet</button>'+(l.kind==='demo'&&l.status!=='won'?' <button class="btn sm pri" data-a="ownerForm" data-id="'+esc(l.id)+'">Başkan hesabı aç</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6" class="empty">Talep yok</td></tr>')+'</tbody></table></div>';
   }).catch(function(e){m.innerHTML='<div class="empty">'+esc(errMsg(e))+'</div>'});
 }
 
@@ -157,6 +177,7 @@ document.addEventListener('click',function(e){
   if(a==='note'){var t=$('nt').value.trim();if(!t)return toast('Not boş olamaz');rpc('adm_add_note',{p_club:dClub.id,p_note:t}).then(function(){toast('Not eklendi');openClub(dClub.id)}).catch(function(x){toast(errMsg(x))});return}
   if(a==='delclub'){var n=$('dc').value;if(n!==dClub.name)return toast('Kulüp adını birebir aynı yaz');if(!confirmBox('Kulüp kalıcı olarak silinecek.'))return;
     rpc('adm_delete_club',{p_club:dClub.id,p_confirm:n}).then(function(){toast('Kulüp silindi');closeD();show(tab)}).catch(function(x){toast(errMsg(x))});return}
+  if(a==='ownerForm')return ownerForm(el.dataset.id||'');
   if(a==='leadSave'){var id=el.dataset.id,s=document.querySelector('[data-lead="'+id+'"]').value,nt=document.querySelector('[data-leadnote="'+id+'"]').value;
     rpc('adm_set_lead',{p_lead:id,p_status:s,p_note:nt}).then(function(){toast('Talep güncellendi');return rpc('adm_overview')}).then(function(o){cache.ov=o}).catch(function(x){toast(errMsg(x))});return}
   if(a==='csv'){var k=el.dataset.k;

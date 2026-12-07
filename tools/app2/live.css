@@ -1,0 +1,80 @@
+
+/* ===== KulüpGO canlı katman: zemin rengi, giriş ekranı, uyarılar ===== */
+/* zemin rengi (menü, alt menü, giriş ekranının sol paneli) */
+html[data-zemin="krem"]{--nav:#f6f2e7;--nav-ink:#111114;--nav-muted:#5e594c;--zpanel:#f6f2e7;--zink:#111114;--ztext:#4a4436}
+html[data-zemin="lacivert"]{--nav:#101d34;--nav-ink:#ffffff;--nav-muted:#c0c9da;--nav-on:#c5f438;--nav-on-ink:#101d34;--nav-on-ic:#101d34;--zpanel:#101d34;--zink:#ffffff;--ztext:#e4e9f3}
+html:not([data-zemin]),html[data-zemin="beyaz"]{--zpanel:#f5f5f7;--zink:#111114;--ztext:#3d3d45}
+html[data-zemin="krem"] .side,html[data-zemin="lacivert"] .side{border-right-color:transparent}
+html[data-zemin="lacivert"] .nav button:hover{background:rgba(255,255,255,.08)}
+html[data-zemin="krem"] .nav button:hover{background:#ede6d4}
+html[data-zemin="lacivert"] .brand small,html[data-zemin="lacivert"] .side-foot{color:var(--nav-muted)}
+html[data-zemin="lacivert"] .side-foot button{color:#fff}
+html[data-zemin="lacivert"] .kgo.l,html:not([data-zemin="lacivert"]) .kgo.d{display:none}
+html[data-zemin="lacivert"] .main .kgo.l,html[data-zemin="lacivert"] .lg-main .kgo.l{display:inline-block}
+html[data-zemin="lacivert"] .main .kgo.d,html[data-zemin="lacivert"] .lg-main .kgo.d{display:none}
+.kgo{display:inline-block;max-width:none;flex:none;align-self:flex-start;object-fit:contain}
+.side-logo{margin-top:6px;opacity:.95}
+.side-foot button+button{margin-top:2px}
+html.big body{zoom:1.12}
+html.calm *,html.calm *::before,html.calm *::after{transition:none!important;animation-duration:.001s!important}
+/* giriş ekranı: solda zemin paneli + KulüpGO logosu */
+.auth.kg{display:block;padding:20px;background:var(--bg);min-height:100vh}
+.lg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;width:100%;max-width:1360px;min-height:calc(100vh - 40px);margin:0 auto}
+.lg-side{background:var(--zpanel);color:var(--ztext);border-radius:30px;padding:44px 48px;display:flex;flex-direction:column;gap:16px}
+.lg-copy{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.lg-copy .kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:0}
+.lg-copy h2{font-size:clamp(32px,3.6vw,50px);letter-spacing:-.045em;line-height:1.05;color:var(--zink);margin:0}
+.lg-copy p{font-size:17px;max-width:42ch;margin:0}
+.lg-club{display:flex;gap:12px;align-items:center;margin-bottom:6px}.lg-club img{border-radius:14px;background:#fff;object-fit:contain}
+.lg-club b{display:block;font-size:19px;color:var(--zink)}.lg-club span{font-size:13px;opacity:.8}
+.lg-art{width:min(300px,80%);margin-top:auto;color:var(--zink)}
+.lg-art svg{width:100%;height:auto;display:block}
+.lg-main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 12px}
+.lg-main .authbox{width:min(460px,100%)}
+.lg-mlogo{display:none}
+.authcard h1{margin-bottom:6px}
+.lg-ok{background:var(--good-soft);color:var(--good);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:12px}
+.lg-alt{text-align:center;margin-top:18px;font-size:14px}.lg-alt p{margin:6px 0}
+.lnk{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
+.auth form label.lgchk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:13.5px;line-height:1.45}
+.auth form label.lgchk input{width:auto;min-height:auto;margin-top:3px;flex:none}
+.auth form label.lgchk a{color:var(--ink);font-weight:700}
+.authfoot a{color:inherit}
+.codein{letter-spacing:.4em;font-weight:800;font-size:22px!important;text-align:center}
+.autherr[hidden]{display:none}
+@media (max-width:899px){
+  .auth.kg{padding:12px}
+  .lg2{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0}
+  .lg-side{display:none}
+  .lg-mlogo{display:block;margin:6px 0 16px}
+  .lg-main{padding:6px 2px 20px;justify-content:flex-start}
+}
+/* yükleniyor, eşitleme, uyarı şeritleri */
+.lg-load{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 0;color:var(--muted)}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--navy);animation:kgspin .8s linear infinite}
+@keyframes kgspin{to{transform:rotate(360deg)}}
+.sync{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:45;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.sync.show{opacity:1;transform:translate(-50%,0)}
+.sync.offline,.sync.error,.sync.ro{background:var(--bad)}
+@media (min-width:821px){.sync{bottom:24px}}
+.kg-banner{border-radius:16px;padding:12px 16px;font-size:14px;font-weight:600;line-height:1.45}
+.kg-banner.bad{background:var(--bad-soft);color:var(--bad)}
+.kg-banner.warn{background:var(--warn-soft);color:var(--warn)}
+.kg-banner.demo{background:var(--accent-soft);color:var(--ink)}
+.kg-banner .linkbtn{padding:0 0 0 6px;color:inherit;font-size:inherit}
+/* Ayarlar: zemin seçimi */
+.zopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.zopt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line-strong);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.zopt:hover{border-color:var(--navy)}
+.zopt[aria-checked="true"]{border:2px solid var(--navy);padding:9px}
+.zopt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.zprev{height:60px;border-radius:12px;display:grid;grid-template-columns:34% 1fr;overflow:hidden;border:1px solid var(--line)}
+.zprev i{display:block;position:relative}
+.zprev i:first-child::after{content:"";position:absolute;left:6px;right:6px;top:12px;height:9px;border-radius:4px;background:var(--zsel)}
+.zprev i:last-child{background:#fff}
+.zprev i:last-child::after{content:"";position:absolute;left:10px;right:10px;top:12px;height:14px;border-radius:5px;background:#f5f5f7}
+.zl{font-weight:700;font-size:14.5px;color:var(--ink)}
+@media (max-width:380px){.zopts{gap:6px}.zopt{padding:8px}.zopt[aria-checked="true"]{padding:7px}}
+/* bildirim simgeleri (emoji yerine) */
+.notif .ic svg{width:18px;height:18px;color:var(--navy)}
+.ce.bday svg{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
